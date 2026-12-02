@@ -1,42 +1,26 @@
-import { useState, useEffect } from 'react';
-import { ArrowUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
 
 const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener('scroll', toggleVisibility);
-    return () => window.removeEventListener('scroll', toggleVisibility);
+    const onScroll = () => setIsVisible(window.pageYOffset > 360);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+  if (!isVisible) return null;
 
   return (
-    <>
-      {isVisible && (
-        <Button
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-12 h-12 p-0 rounded-full bg-gradient-to-r from-konet-blue to-konet-navy hover:from-konet-navy hover:to-konet-blue shadow-elegant animate-bounce"
-          aria-label="Scroll to top"
-        >
-          <ArrowUp className="w-6 h-6 text-white" />
-        </Button>
-      )}
-    </>
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Scroll to top"
+      className="fixed bottom-6 right-6 z-40 w-11 h-11 bg-[#282828] border border-[#282828] text-[#FFFFFF] hover:bg-[#FA3600] hover:border-[#FA3600] transition-colors flex items-center justify-center"
+    >
+      <ArrowUp className="w-4 h-4" />
+    </button>
   );
 };
 

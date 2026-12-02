@@ -1,274 +1,226 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import { MapPin, ArrowRight, Target, Users, Award, Lightbulb } from "lucide-react";
+import CTASection from "@/components/CTASection";
+import { CrosshairMark, InkDripReveal } from "@/components/DraftingPrimitives";
+import {
+  KONET_META,
+  KONET_STATS,
+  RWANDA_LOCATIONS,
+  VISION_MISSION_VALUES,
+} from "@/data/konetData";
 import { useCountUp } from "@/hooks/useCountUp";
 import aboutHero from "@/assets/about-hero.jpg";
-import buildingsBackground from "@/assets/buildings-background.jpg";
 
-const stats = [
-  { icon: Users, value: 500, suffix: "+", label: "Happy Clients" },
-  { icon: Award, value: 150, suffix: "+", label: "Projects Completed" },
-  { icon: Target, value: 99, suffix: "%", label: "Success Rate" },
-  { icon: Lightbulb, value: 24, suffix: "/7", label: "Support Available" }
-];
-
-const locations = [
-  {
-    province: "Eastern Province",
-    cities: ["Rwamagana", "Nyagatare"]
-  },
-  {
-    province: "Southern Province", 
-    cities: ["Huye", "Nyanza", "Muhanga"]
-  },
-  {
-    province: "Northern Province",
-    cities: ["Musanze"]
-  },
-  {
-    province: "Western Province",
-    cities: ["Rubavu", "Karongi", "Rusizi"]
-  },
-  {
-    province: "Kigali City",
-    cities: ["Kigali"]
-  }
-];
-
-const About = () => {
+const AboutStat = ({
+  stat,
+  idx,
+}: {
+  stat: (typeof KONET_STATS)[number];
+  idx: number;
+}) => {
+  const { count, ref } = useCountUp(stat.value, 1400 + idx * 180);
   return (
-    <div className="min-h-screen">
+    <div
+      ref={ref}
+      className={`p-6 border-b border-[#B3B3AF] ${
+        idx % 2 === 0 ? "border-r border-[#B3B3AF]" : ""
+      } bg-[#FFFFFF] flex flex-col justify-between gap-4`}
+    >
+      <span className="font-mono-tech text-[10px] text-[#D12D00]">
+        [METRIC {stat.code}]
+      </span>
+      <div className="font-display font-bold text-4xl text-[#282828] tabular-nums">
+        {Math.floor(count)}
+        <span className="text-[#FA3600]">{stat.suffix}</span>
+      </div>
+      <div className="font-mono-tech text-xs uppercase text-[#72726F]">
+        {stat.label}
+      </div>
+    </div>
+  );
+};
+
+const About = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
+  return (
+    <div className="min-h-screen bg-[#F4F3EF] animate-sheet-open">
       <Navigation />
-      
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-16 overflow-hidden">
-        <div className="absolute inset-0">
-          <img 
-            src={aboutHero} 
-            alt="KONET Construction Team"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-konet-navy/90 to-konet-blue/80" />
-        </div>
-        
-        <div className="relative container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center animate-bounce-in">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
-              About KONET
-            </h1>
-            <p className="text-xl text-white/90 mb-8">
-              Building Excellence Into Every Structure Across Rwanda
-            </p>
-          </div>
-        </div>
-      </section>
 
-      {/* Main Content */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="animate-fade-in">
-              <h2 className="text-4xl md:text-5xl font-bold text-konet-blue mb-6">
-                What Describes Us
+      <main>
+        {/* Top Sheet Title + Hexagonal Construction Emblem */}
+        <section className="border-b border-[#B3B3AF]">
+          <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF] relative">
+            <CrosshairMark className="absolute -bottom-[6px] -left-[6px]" />
+            <CrosshairMark className="absolute -bottom-[6px] -right-[6px]" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-7 p-6 md:p-12 border-b lg:border-b-0 lg:border-r border-[#B3B3AF] flex flex-col justify-between gap-8">
+                <div>
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D12D00] mb-4">
+                    [ABOUT KONET // EST. {KONET_META.founded}]
+                  </div>
+                  <h1 className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-[-0.03em] text-[#282828]">
+                    Building excellence into every structure across Rwanda
+                  </h1>
+                </div>
+                <p className="text-base md:text-lg text-[#72726F] leading-relaxed max-w-xl">
+                  {KONET_META.motto}
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 p-6 md:p-10 bg-[#FFFFFF]">
+                <InkDripReveal
+                  src={aboutHero}
+                  alt="KONET engineering and site construction team in Rwanda"
+                  aspectClass="aspect-[16/11]"
+                  showSun
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* What Describes Us + Stats */}
+        <section className="border-b border-[#B3B3AF]">
+          <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF]">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-7 p-6 md:p-12 border-b lg:border-b-0 lg:border-r border-[#B3B3AF] space-y-5">
+                <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D12D00]">
+                  [WHAT DESCRIBES US]
+                </div>
+                <h2 className="font-display font-bold uppercase text-3xl sm:text-4xl tracking-tight text-[#282828]">
+                  Local expertise, quarry supply, and integrated execution
+                </h2>
+                <p className="text-base text-[#282828] leading-relaxed">
+                  At Konet Construction, we build the foundation of Rwanda&apos;s tomorrow. Our construction services bring together local expertise in civil works, materials supply, quarry operations, MEP engineering, and landscape development.
+                </p>
+                <p className="text-base text-[#72726F] leading-relaxed">
+                  Whether constructing new homes, developing commercial spaces, building road networks, or preparing sites for growth, our local quarry operations and materials supply ensure every project uses reliable, high-grade resources sourced directly at home.
+                </p>
+                <p className="text-base text-[#72726F] leading-relaxed">
+                  From government infrastructure contracts to private residential builds, we deliver work that strengthens communities and holds up for generations.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    to="/services"
+                    className="inline-flex items-center gap-3 px-5 py-3 bg-[#282828] text-[#FFFFFF] hover:bg-[#FA3600] transition-colors font-mono-tech text-xs font-semibold uppercase tracking-wider"
+                  >
+                    <span>Inspect Our 8 Divisions</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-2">
+                {KONET_STATS.map((stat, idx) => (
+                  <AboutStat key={stat.code} stat={stat} idx={idx} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Vision, Mission & Core Values */}
+        <section className="border-b border-[#B3B3AF]">
+          <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#B3B3AF]">
+              <div className="lg:col-span-6 p-6 md:p-10 border-b lg:border-b-0 lg:border-r border-[#B3B3AF] bg-[#FFFFFF]">
+                <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D12D00] mb-3">
+                  [01 // VISION]
+                </div>
+                <h3 className="font-display font-bold uppercase text-2xl text-[#282828] mb-3">
+                  National benchmark in integrated building
+                </h3>
+                <p className="text-base text-[#72726F] leading-relaxed">
+                  {VISION_MISSION_VALUES.vision}
+                </p>
+              </div>
+
+              <div className="lg:col-span-6 p-6 md:p-10 bg-[#FFFFFF]">
+                <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D12D00] mb-3">
+                  [02 // MISSION]
+                </div>
+                <h3 className="font-display font-bold uppercase text-2xl text-[#282828] mb-3">
+                  End-to-end engineering and supply
+                </h3>
+                <p className="text-base text-[#72726F] leading-relaxed">
+                  {VISION_MISSION_VALUES.mission}
+                </p>
+              </div>
+            </div>
+
+            {/* 6 Core Values Ruled Grid */}
+            <div className="px-6 py-3 border-b border-[#B3B3AF] font-mono-tech text-[11px] uppercase tracking-wider text-[#72726F]">
+              [03 // SIX CORE VALUES]
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              {VISION_MISSION_VALUES.values.map((val, idx) => (
+                <div
+                  key={val.name}
+                  className={`p-6 md:p-8 border-b ${
+                    idx >= 3 ? "lg:border-b-0" : ""
+                  } ${(idx + 1) % 3 !== 0 ? "lg:border-r border-[#B3B3AF]" : ""} ${
+                    (idx + 1) % 2 !== 0 ? "sm:border-r lg:border-r border-[#B3B3AF]" : ""
+                  }`}
+                >
+                  <div className="font-mono-tech text-[10px] text-[#D12D00] mb-2">
+                    VALUE [0{idx + 1}]
+                  </div>
+                  <h4 className="font-display font-bold text-lg uppercase text-[#282828] mb-2">
+                    {val.name}
+                  </h4>
+                  <p className="text-sm text-[#72726F] leading-relaxed">
+                    {val.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Where We Serve Across Rwanda */}
+        <section className="border-b border-[#B3B3AF] bg-[#FFFFFF]">
+          <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF]">
+            <div className="p-6 md:p-10 border-b border-[#B3B3AF]">
+              <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D12D00] mb-2">
+                [WHERE WE SERVE]
+              </div>
+              <h2 className="font-display font-bold uppercase text-3xl sm:text-4xl tracking-tight text-[#282828]">
+                Active across all five Rwandan provinces
               </h2>
-              <p className="text-lg text-konet-gray mb-6">
-                At Konet Construction, we build more than structures—we build the foundation of Rwanda's tomorrow. Our comprehensive construction services bring together decades of local expertise in civil works, materials supply, quarry operations, and landscape development.
-              </p>
-              <p className="text-lg text-konet-gray mb-6">
-                Whether constructing new homes, developing commercial spaces, building essential road networks, or preparing sites for future growth, we understand the unique challenges and opportunities within Rwanda's construction landscape. Our local quarry operations and materials supply ensure that every project benefits from the highest quality resources sourced right here at home.
-              </p>
-              <p className="text-lg text-konet-gray mb-6">
-                Our commitment extends beyond construction to environmental stewardship through professional landscaping and sustainable site development practices. From government infrastructure projects to private residential developments, we deliver solutions that strengthen communities and support Rwanda's vision for sustainable growth.
-              </p>
-              <p className="text-lg text-konet-gray mb-8">
-                Partner with Konet Construction and experience the difference that local expertise, integrated services, and genuine commitment to excellence can make in your next project.
-              </p>
-              <Button variant="primary" size="lg">
-                Learn More About Us
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
             </div>
-            
-            <div className="grid grid-cols-2 gap-6">
-              {stats.map((stat, index) => {
-                const StatCard = () => {
-                  const { count, ref } = useCountUp(stat.value, 2000 + index * 200);
-                  
-                  return (
-                    <Card ref={ref} className="text-center p-6 hover:shadow-elegant transition-all duration-300 border-0 bg-gradient-to-br from-background to-konet-light-blue animate-scale-in" style={{ animationDelay: `${index * 150}ms` }}>
-                      <CardContent className="p-0">
-                        <div className="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center mx-auto mb-4">
-                          <stat.icon className="w-6 h-6 text-konet-navy" />
-                        </div>
-                        <div className="text-3xl font-bold text-konet-blue mb-2">
-                          {Math.floor(count)}{stat.suffix}
-                        </div>
-                        <div className="text-konet-gray">
-                          {stat.label}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  );
-                };
-                
-                return <StatCard key={index} />;
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Vision, Mission & Values Section */}
-      <section className="py-20 bg-gradient-to-br from-background to-konet-light-blue">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold text-konet-blue mb-6">
-              Vision, Mission & Values
-            </h2>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-            {/* Vision */}
-            <Card className="group p-8 hover:shadow-elegant transition-all duration-300 border-0 bg-gradient-to-br from-background to-white animate-fade-in">
-              <CardContent className="p-0">
-                <div className="flex items-center mb-6">
-                  <div className="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center mr-4">
-                    <Target className="w-6 h-6 text-konet-navy" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+              {RWANDA_LOCATIONS.map((loc, idx) => (
+                <div
+                  key={loc.code}
+                  className={`p-6 border-b lg:border-b-0 ${
+                    idx < RWANDA_LOCATIONS.length - 1 ? "sm:border-r border-[#B3B3AF]" : ""
+                  }`}
+                >
+                  <div className="font-mono-tech text-[10px] text-[#72726F] mb-2">
+                    [{loc.code}]
                   </div>
-                  <h3 className="text-2xl font-bold text-konet-blue">🎯 VISION</h3>
-                </div>
-                <p className="text-konet-gray leading-relaxed">
-                  To be Rwanda's leading integrated construction company, recognized for building sustainable infrastructure that drives national development and transforms communities for generations to come.
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Mission */}
-            <Card className="group p-8 hover:shadow-elegant transition-all duration-300 border-0 bg-gradient-to-br from-background to-white animate-fade-in" style={{ animationDelay: '100ms' }}>
-              <CardContent className="p-0">
-                <div className="flex items-center mb-6">
-                  <div className="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center mr-4">
-                    <Lightbulb className="w-6 h-6 text-konet-navy" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-konet-blue">🚀 MISSION</h3>
-                </div>
-                <p className="text-konet-gray leading-relaxed">
-                  We deliver comprehensive construction solutions through our integrated services of civil works, materials supply, quarry operations, and landscaping, combining local expertise with international standards to build Rwanda's future while fostering economic growth, environmental sustainability, and community development.
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Values */}
-            <Card className="group p-8 hover:shadow-elegant transition-all duration-300 border-0 bg-gradient-to-br from-background to-white animate-fade-in" style={{ animationDelay: '200ms' }}>
-              <CardContent className="p-0">
-                <div className="flex items-center mb-6">
-                  <div className="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center mr-4">
-                    <Award className="w-6 h-6 text-konet-navy" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-konet-blue">💎 CORE VALUES</h3>
-                </div>
-                <div className="space-y-4 text-konet-gray">
-                  <div>
-                    <h4 className="font-semibold text-konet-blue mb-1">EXCELLENCE</h4>
-                    <p className="text-sm">We pursue the highest standards in every project, ensuring superior quality that exceeds expectations.</p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-konet-blue mb-1">INTEGRITY</h4>
-                    <p className="text-sm">We conduct business with honesty and transparency, building trust through reliable partnerships.</p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-konet-blue mb-1">INNOVATION</h4>
-                    <p className="text-sm">We embrace modern technologies while respecting traditional craftsmanship.</p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-konet-blue mb-1">COMMUNITY</h4>
-                    <p className="text-sm">We strengthen Rwandan communities through local employment and infrastructure development.</p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-konet-blue mb-1">SUSTAINABILITY</h4>
-                    <p className="text-sm">We protect natural resources through environmentally responsible practices.</p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-konet-blue mb-1">COLLABORATION</h4>
-                    <p className="text-sm">We work as integrated teams, fostering open communication and shared success.</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Locations Section */}
-      <section className="py-20 bg-gradient-to-br from-konet-light-blue to-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold text-konet-blue mb-6">
-              Where We Serve
-            </h2>
-            <p className="text-xl text-konet-gray max-w-3xl mx-auto">
-              KONET proudly serves communities across Rwanda, bringing quality construction and design services to every corner of the country.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {locations.map((location, index) => (
-              <Card 
-                key={index} 
-                className="group p-6 hover:shadow-elegant transition-all duration-300 border-0 bg-gradient-to-br from-background to-white animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <CardContent className="p-0">
-                  <div className="flex items-center mb-4">
-                    <div className="w-10 h-10 bg-gradient-accent rounded-lg flex items-center justify-center mr-3">
-                      <MapPin className="w-5 h-5 text-konet-navy" />
-                    </div>
-                    <h3 className="text-xl font-bold text-konet-blue group-hover:text-konet-navy transition-colors">
-                      {location.province}
-                    </h3>
-                  </div>
-                  <ul className="space-y-2">
-                    {location.cities.map((city, cityIndex) => (
-                      <li key={cityIndex} className="flex items-center text-konet-gray">
-                        <ArrowRight className="w-4 h-4 text-konet-blue mr-2" />
-                        {city}
-                      </li>
+                  <h3 className="font-display font-bold uppercase text-base text-[#282828] mb-3">
+                    {loc.province}
+                  </h3>
+                  <ul className="space-y-1.5 font-mono-tech text-xs text-[#72726F]">
+                    {loc.cities.map((c) => (
+                      <li key={c}>→ {c}</li>
                     ))}
                   </ul>
-                </CardContent>
-              </Card>
-            ))}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <section className="relative py-20 bg-gradient-to-r from-konet-blue to-konet-navy overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40" style={{backgroundImage: `url(${buildingsBackground})`}}></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-konet-blue/80 to-konet-navy/80"></div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="max-w-3xl mx-auto animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              LET'S WORK TOGETHER
-            </h2>
-            <h3 className="text-2xl font-semibold text-konet-light-blue mb-8">
-              START YOUR PROJECT TODAY
-            </h3>
-            <p className="text-xl text-white/90 mb-8 leading-relaxed">
-              Ready to turn your home dreams into reality? Our expert team is here to guide you through every step of the process, ensuring a seamless and enjoyable experience. Contact us today to start planning your next project.
-            </p>
-            <Button variant="secondary" size="lg" className="bg-white text-konet-navy hover:bg-konet-light-blue hover:text-white">
-              Get Started Now
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
-          </div>
-        </div>
-      </section>
-      
-      <Footer />
+        <CTASection />
+      </main>
+
+      <Footer onReplayLoader={onReplayLoader} />
       <ScrollToTop />
     </div>
   );

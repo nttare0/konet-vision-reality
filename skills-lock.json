@@ -1,0 +1,165 @@
+{
+  "version": 2,
+  "skills": {
+    "diagram-design": {
+      "source": "cathrynlavery/diagram-design",
+      "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
+      "sourceType": "github",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "computedHash": "45fd5074301f4caaf500049f00da7e6e5fa7cdacda106e823ada264b7c44f3a5",
+      "installMode": "copy"
+    },
+    "graphify": {
+      "source": "Graphify-Labs/graphify",
+      "commit": "d249de367088771edfe9acbc9613583899cafc89",
+      "sourceType": "github",
+      "skillPath": "skills/graphify/SKILL.md",
+      "computedHash": "e502e7d18e2d38a541ff93d21f7d5803224c8223fdcde10a51abc76e86b265ff",
+      "installMode": "copy"
+    },
+    "hallmark": {
+      "source": "nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "sourceType": "github",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572",
+      "installMode": "copy"
+    },
+    "humanizer": {
+      "source": "blader/humanizer",
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914",
+      "installMode": "copy"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "commit": "9aa25c2e400c39d5644d4d17d9323de450141de1",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "ace556dd361b08bae4a5e363bb83a91d51b0b258d9b278384a9382d85c1aa411",
+      "installMode": "copy"
+    },
+    "last30days": {
+      "source": "mvanhorn/last30days-skill",
+      "commit": "d82c139d808e7bf707c77253cc3b90a040f3764a",
+      "sourceType": "github",
+      "skillPath": "skills/last30days/SKILL.md",
+      "computedHash": "eea26c6821ec9b1e4450fbd295282cf84ecf1232b6ae39c7daada184a6e76c45",
+      "installMode": "copy"
+    },
+    "ponytail": {
+      "source": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "installMode": "copy"
+    },
+    "ponytail-audit": {
+      "source": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-audit/SKILL.md",
+      "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
+      "installMode": "copy"
+    },
+    "ponytail-debt": {
+      "source": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-debt/SKILL.md",
+      "computedHash": "6bcafbbd5d7ab3c09fbe1b040c2c8f3d0aae3c7e6e24339be253af354ab5cacd",
+      "installMode": "copy"
+    },
+    "ponytail-gain": {
+      "source": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-gain/SKILL.md",
+      "computedHash": "8dc7d5a5314e0720ff2e2b740486314b4607765181ede820f6b7e86a3d5fd814",
+      "installMode": "copy"
+    },
+    "ponytail-help": {
+      "source": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-help/SKILL.md",
+      "computedHash": "decfe28950443ddc04cf06badab1ebe325d149bc7dccdd3ce43ff8be27d92103",
+      "installMode": "copy"
+    },
+    "ponytail-review": {
+      "source": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-review/SKILL.md",
+      "computedHash": "fe7b781db99ce79d931cdc798b3fbccd84b82538de4a3fc5f6d9d466946d1458",
+      "installMode": "copy"
+    },
+    "rea-analysis-optimization": {
+      "source": "morluto/rea",
+      "commit": "691e089197f4bb91f0c47cd09e45caf0237237ab",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/rea-analysis-optimization/SKILL.md",
+      "computedHash": "70ed2fb0f1ff2fbf752bf12e561d29fd8eae6bc41c7d767ed2e248c45d44cf29",
+      "installMode": "copy"
+    },
+    "rea-bug-fix": {
+      "source": "morluto/rea",
+      "commit": "691e089197f4bb91f0c47cd09e45caf0237237ab",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/rea-bug-fix/SKILL.md",
+      "computedHash": "dcf9101cb8eaa2d84861c79eb5422e0ac1d4aad728e6dfe5d45adc121bf16912",
+      "installMode": "copy"
+    },
+    "rea-changelog-update": {
+      "source": "morluto/rea",
+      "commit": "691e089197f4bb91f0c47cd09e45caf0237237ab",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/rea-changelog-update/SKILL.md",
+      "computedHash": "8344df64c88dd94b1d94a64b3ec96dde9b0efc936784c4872204c975a478b764",
+      "installMode": "copy"
+    },
+    "rea-ci-tests-audit": {
+      "source": "morluto/rea",
+      "commit": "691e089197f4bb91f0c47cd09e45caf0237237ab",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/rea-ci-tests-audit/SKILL.md",
+      "computedHash": "88361e6c846df838edda3ad101a8c84dc76b8ef0e4125bbf8852f8863357c7f3",
+      "installMode": "copy"
+    },
+    "rea-tool-design": {
+      "source": "morluto/rea",
+      "commit": "691e089197f4bb91f0c47cd09e45caf0237237ab",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/rea-tool-design/SKILL.md",
+      "computedHash": "4211d09eb0f2e8c51b541ff1e91f03b45e13ffee22540b41f4c5665415234ded",
+      "installMode": "copy"
+    },
+    "reverse-engineer-anything": {
+      "source": "morluto/rea",
+      "commit": "691e089197f4bb91f0c47cd09e45caf0237237ab",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
+      "computedHash": "024c94d598b8d02906324adb7b3ab58653776fae910543217700707fd714e0e4",
+      "installMode": "copy"
+    },
+    "scrapling-official": {
+      "source": "D4Vinci/Scrapling",
+      "commit": "0812bf13ba0461d3fc814f964ff7bc87e7e77f99",
+      "sourceType": "github",
+      "skillPath": "agent-skill/Scrapling-Skill/SKILL.md",
+      "computedHash": "3fcbb0d4919ec8d4666688bd22545cdf8f24ea74e510fa50bf44f0cbbd1a31c6",
+      "installMode": "copy"
+    },
+    "taste": {
+      "source": "senlindesign/taste-skill",
+      "commit": "6dce223f2f5665d3636ca9a44ec3a7aa1322a9b8",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "15a7b9f6502ebcc7ff8515cd4f919df373614b260e94dce64e3ab64a0a5b0cad",
+      "installMode": "copy"
+    }
+  }
+}

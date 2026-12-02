@@ -1,101 +1,129 @@
-import { Button } from "@/components/ui/button";
-import { Phone, Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { KONET_META } from "@/data/konetData";
+import { CrosshairMark } from "./DraftingPrimitives";
+
+const NAV_ITEMS = [
+  { label: "Home", to: "/" },
+  { label: "Services", to: "/services" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
+  const { pathname } = useLocation();
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-4 py-2 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <div className="w-14 h-14 flex items-center justify-center">
-            <img src="/lovable-uploads/1dfa864c-e1de-46b2-b464-be0f0ea2c80c.png" alt="KONET Logo" className="w-full h-full object-contain filter contrast-125 brightness-110" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-konet-blue">KONET</h1>
-            <p className="text-xs text-konet-gray">Vision to Reality</p>
-            <p className="text-xs text-konet-gray/80 italic">Building Rwanda's tomorrow with purpose, precision, and pride.</p>
-          </div>
-        </div>
-        
-        <div className="hidden md:flex items-center space-x-8">
-          <Link to="/" className="text-foreground hover:text-konet-blue transition-colors">
-            Home
-          </Link>
-          <Link to="/services" className="text-foreground hover:text-konet-blue transition-colors">
-            Services
-          </Link>
-          <Link to="/about" className="text-foreground hover:text-konet-blue transition-colors">
-            About
-          </Link>
-          <Link to="/contact" className="text-foreground hover:text-konet-blue transition-colors">
-            Contact
-          </Link>
-        </div>
-        
-        <div className="flex items-center gap-4">
-          <Button variant="hero" size="default" className="hidden sm:flex items-center gap-2">
-            <Phone className="w-4 h-4" />
-            Contact Us
-          </Button>
-          
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-foreground hover:text-konet-blue transition-colors"
-            aria-label="Toggle menu"
+    <header className="sticky top-0 z-50 bg-[#F4F3EF]/95 backdrop-blur-sm border-b border-[#B3B3AF]">
+      <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF] relative">
+        <CrosshairMark className="absolute -bottom-[6px] -left-[6px]" />
+        <CrosshairMark className="absolute -bottom-[6px] -right-[6px]" />
+
+        <div className="grid grid-cols-12 items-stretch min-h-[60px]">
+          {/* Brand cell */}
+          <Link
+            to="/"
+            onClick={() => setIsMenuOpen(false)}
+            className="col-span-8 md:col-span-4 px-4 md:px-6 py-2.5 flex items-center gap-3 border-r border-[#B3B3AF] hover:bg-[#FFFFFF] transition-colors"
           >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <img
+              src="/lovable-uploads/1dfa864c-e1de-46b2-b464-be0f0ea2c80c.png"
+              alt="KONET emblem"
+              className="w-9 h-9 object-contain shrink-0 contrast-125"
+            />
+            <div className="min-w-0">
+              <div className="font-display font-bold text-lg tracking-tight text-[#282828] leading-none">
+                {KONET_META.name}
+              </div>
+              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#72726F] mt-1 truncate">
+                {KONET_META.tagline} · Kigali, RW
+              </div>
+            </div>
+          </Link>
+
+          {/* Desktop nav cells */}
+          <nav
+            aria-label="Primary"
+            className="hidden md:grid md:col-span-6 grid-cols-4 items-stretch"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = pathname === item.to;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`px-4 flex items-center justify-between border-r border-[#B3B3AF] font-mono-tech text-xs uppercase tracking-wider transition-colors ${
+                    active
+                      ? "bg-[#FFFFFF] text-[#D12D00] font-semibold"
+                      : "text-[#282828] hover:bg-[#FFFFFF]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`w-1.5 h-1.5 ${
+                      active ? "bg-[#FA3600]" : "bg-transparent"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Desktop Contact CTA cell */}
+          <Link
+            to="/contact"
+            className="hidden md:flex md:col-span-2 items-center justify-between px-5 bg-[#FA3600] text-[#FFFFFF] hover:bg-[#282828] transition-colors font-mono-tech text-xs font-semibold uppercase tracking-wider"
+          >
+            <span>Contact Us</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            className="col-span-4 md:hidden flex items-center justify-center gap-2 font-mono-tech text-xs uppercase tracking-wider text-[#282828] hover:bg-[#FFFFFF] transition-colors"
+          >
+            <span>{isMenuOpen ? "Close" : "Menu"}</span>
+            {isMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
-      </div>
-      
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-sm border-t border-border animate-slide-down">
-          <div className="container mx-auto px-4 py-4 space-y-2">
-            <Link 
-              to="/" 
-              className="block text-foreground hover:text-konet-blue transition-all duration-300 py-3 px-4 rounded-lg hover:bg-konet-light-blue transform hover:translate-x-2 animate-slide-in-left"
+
+        {/* Mobile ruled drawer */}
+        {isMenuOpen && (
+          <div className="md:hidden border-t border-[#B3B3AF] bg-[#F4F3EF]">
+            {NAV_ITEMS.map((item, idx) => {
+              const active = pathname === item.to;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`flex items-center justify-between px-5 py-4 border-b border-[#B3B3AF] font-mono-tech text-xs uppercase tracking-wider ${
+                    active ? "bg-[#FFFFFF] text-[#D12D00] font-semibold" : "text-[#282828]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className="text-[#72726F]">[0{idx + 1}]</span>
+                </Link>
+              );
+            })}
+            <Link
+              to="/contact"
               onClick={() => setIsMenuOpen(false)}
-              style={{ animationDelay: '100ms' }}
+              className="flex items-center justify-between px-5 py-4 bg-[#FA3600] text-[#FFFFFF] font-mono-tech text-xs font-semibold uppercase tracking-wider"
             >
-              Home
+              <span>Contact Us</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link 
-              to="/services" 
-              className="block text-foreground hover:text-konet-blue transition-all duration-300 py-3 px-4 rounded-lg hover:bg-konet-light-blue transform hover:translate-x-2 animate-slide-in-left"
-              onClick={() => setIsMenuOpen(false)}
-              style={{ animationDelay: '200ms' }}
-            >
-              Services
-            </Link>
-            <Link 
-              to="/about" 
-              className="block text-foreground hover:text-konet-blue transition-all duration-300 py-3 px-4 rounded-lg hover:bg-konet-light-blue transform hover:translate-x-2 animate-slide-in-left"
-              onClick={() => setIsMenuOpen(false)}
-              style={{ animationDelay: '300ms' }}
-            >
-              About
-            </Link>
-            <Link 
-              to="/contact" 
-              className="block text-foreground hover:text-konet-blue transition-all duration-300 py-3 px-4 rounded-lg hover:bg-konet-light-blue transform hover:translate-x-2 animate-slide-in-left"
-              onClick={() => setIsMenuOpen(false)}
-              style={{ animationDelay: '400ms' }}
-            >
-              Contact
-            </Link>
-            <Button variant="hero" size="default" className="w-full flex items-center justify-center gap-2 mt-4 animate-slide-in-left" style={{ animationDelay: '500ms' }}>
-              <Phone className="w-4 h-4" />
-              Contact Us
-            </Button>
           </div>
-        </div>
-      )}
-    </nav>
+        )}
+      </div>
+    </header>
   );
 };
 

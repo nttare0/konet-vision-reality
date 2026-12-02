@@ -1,176 +1,154 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import { ArrowRight, Settings, Zap, Shield, Sprout, Home, Wrench, Pickaxe } from "lucide-react";
-import { Link } from "react-router-dom";
-import mechanicalHvac from "@/assets/mechanical-hvac.jpg";
-import engineeringDesign from "@/assets/engineering-design.jpg";
-import electricalTech from "@/assets/electrical-tech.jpg";
-import commissioning from "@/assets/commissioning.jpg";
-import fireProtection from "@/assets/fire-protection.jpg";
-import landscaping from "@/assets/landscaping.jpg";
-import interiorRenovation from "@/assets/interior-renovation.jpg";
-import miningOperations from "@/assets/mining-operations.jpg";
-import buildingsBackground from "@/assets/buildings-background.jpg";
+import CTASection from "@/components/CTASection";
+import { CrosshairMark, InkDripReveal } from "@/components/DraftingPrimitives";
+import { KONET_SERVICES } from "@/data/konetData";
 
-const services = [
-  {
-    icon: Settings,
-    title: "Mechanical HVAC and Plumbing",
-    description: "Complete heating, ventilation, air conditioning, and plumbing solutions for residential and commercial buildings.",
-    image: mechanicalHvac,
-    features: ["HVAC System Design & Installation", "Plumbing Infrastructure", "Ventilation Systems", "Maintenance Services"]
-  },
-  {
-    icon: Wrench,
-    title: "Engineering and Design",
-    description: "Professional engineering services and architectural design solutions for all types of construction projects.",
-    image: engineeringDesign,
-    features: ["Structural Engineering", "Architectural Design", "Project Planning", "Technical Drawings"]
-  },
-  {
-    icon: Zap,
-    title: "Electrical + Technology",
-    description: "Modern electrical systems and smart technology integration for efficient and connected buildings.",
-    image: electricalTech,
-    features: ["Electrical Wiring", "Smart Home Systems", "Network Infrastructure", "Automation Solutions"]
-  },
-  {
-    icon: Shield,
-    title: "Commissioning Services",
-    description: "Quality assurance and testing services to ensure all building systems operate as designed.",
-    image: commissioning,
-    features: ["System Testing", "Performance Verification", "Quality Control", "Documentation"]
-  },
-  {
-    icon: Shield,
-    title: "Fire Protection",
-    description: "Comprehensive fire safety systems and protection solutions for maximum building security.",
-    image: fireProtection,
-    features: ["Fire Alarm Systems", "Sprinkler Installation", "Safety Equipment", "Emergency Planning"]
-  },
-  {
-    icon: Sprout,
-    title: "Landscaping",
-    description: "Beautiful outdoor spaces and landscape design that complement your building's architecture.",
-    image: landscaping,
-    features: ["Garden Design", "Irrigation Systems", "Outdoor Lighting", "Maintenance Services"]
-  },
-  {
-    icon: Home,
-    title: "Interior Design Renovation & Remodeling",
-    description: "Transform your spaces with modern interior design and professional renovation services.",
-    image: interiorRenovation,
-    features: ["Space Planning", "Modern Interiors", "Kitchen & Bath Remodeling", "Custom Solutions"]
-  },
-  {
-    icon: Pickaxe,
-    title: "Mining Operations",
-    description: "Professional mining and quarry operations with sustainable practices and modern equipment for material extraction.",
-    image: miningOperations,
-    features: ["Quarry Operations", "Material Extraction", "Equipment Services", "Sustainable Mining"]
-  }
-];
+const Services = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
+  const [filter, setFilter] = useState<string>("all");
 
-const Services = () => {
+  const visibleServices =
+    filter === "all"
+      ? KONET_SERVICES
+      : KONET_SERVICES.filter((s) => s.slug === filter);
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#F4F3EF] animate-sheet-open">
       <Navigation />
-      
-      {/* Hero Section */}
-      <section className="pt-20 pb-16 bg-gradient-to-br from-background to-konet-light-blue">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-4xl mx-auto animate-bounce-in">
-            <h1 className="text-5xl md:text-6xl font-bold text-konet-blue mb-6">
-              Our Services
-            </h1>
-            <p className="text-xl text-konet-gray mb-8">
-              Comprehensive construction and design solutions to bring your vision to life. From planning to completion, we deliver excellence in every project.
-            </p>
-          </div>
-        </div>
-      </section>
 
-      {/* Services Grid */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {services.map((service, index) => (
-              <Card 
-                key={index} 
-                className="group overflow-hidden border-0 bg-gradient-to-br from-background to-konet-light-blue hover:shadow-elegant transition-all duration-500 animate-fade-in"
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={service.image} 
-                    alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-konet-navy/80 to-transparent" />
-                  <div className="absolute top-4 left-4 w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center">
-                    <service.icon className="w-6 h-6 text-konet-navy" />
-                  </div>
+      <main>
+        {/* Sheet Header */}
+        <section className="border-b border-[#B3B3AF]">
+          <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF] relative">
+            <CrosshairMark className="absolute -bottom-[6px] -left-[6px]" />
+            <CrosshairMark className="absolute -bottom-[6px] -right-[6px]" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-7 p-6 md:p-12 border-b lg:border-b-0 lg:border-r border-[#B3B3AF]">
+                <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D12D00] mb-4">
+                  [SERVICES INDEX // ALL 8 DIVISIONS]
                 </div>
-                
-                <CardContent className="p-8">
-                  <h3 className="text-2xl font-bold text-konet-blue mb-4 group-hover:text-konet-navy transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-konet-gray mb-6">
-                    {service.description}
-                  </p>
-                  
-                  <ul className="space-y-2 mb-6">
-                    {service.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-center text-konet-gray">
-                        <ArrowRight className="w-4 h-4 text-konet-blue mr-2" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  
-                  <Link to="/contact">
-                    <Button variant="primary" className="w-full group-hover:bg-konet-navy transition-colors">
-                      Learn More
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+                <h1 className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-[-0.03em] text-[#282828]">
+                  Integrated construction and MEP disciplines
+                </h1>
+              </div>
 
-      {/* CTA Section */}
-      <section className="relative py-20 bg-gradient-to-r from-konet-blue to-konet-navy overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40" style={{backgroundImage: `url(${buildingsBackground})`}}></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-konet-blue/80 to-konet-navy/80"></div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="max-w-3xl mx-auto animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              LET'S WORK TOGETHER
-            </h2>
-            <h3 className="text-2xl font-semibold text-konet-light-blue mb-8">
-              START YOUR PROJECT TODAY
-            </h3>
-            <p className="text-xl text-white/90 mb-8 leading-relaxed">
-              Ready to turn your home dreams into reality? Our expert team is here to guide you through every step of the process, ensuring a seamless and enjoyable experience. Contact us today to start planning your next project.
-            </p>
-            <Link to="/contact">
-              <Button variant="secondary" size="lg" className="bg-white text-konet-navy hover:bg-konet-light-blue hover:text-white">
-                Get Started Now
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </Link>
+              <div className="lg:col-span-5 p-6 md:p-12 flex flex-col justify-between gap-6 bg-[#FFFFFF]">
+                <p className="text-base text-[#72726F] leading-relaxed">
+                  From geotechnical planning and structural design to HVAC, smart electrical distribution, fire protection, quarry operations, interior remodeling, and landscaping.
+                </p>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-3 px-5 py-3 bg-[#FA3600] text-[#FFFFFF] hover:bg-[#282828] transition-colors font-mono-tech text-xs font-semibold uppercase tracking-wider w-fit"
+                >
+                  <span>Request Project Estimate</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Filter bar */}
+            <div className="border-t border-[#B3B3AF] flex flex-wrap bg-[#FFFFFF]">
+              <button
+                type="button"
+                onClick={() => setFilter("all")}
+                className={`px-4 py-3 border-r border-b lg:border-b-0 border-[#B3B3AF] font-mono-tech text-[11px] uppercase tracking-wider transition-colors ${
+                  filter === "all"
+                    ? "bg-[#282828] text-[#FFFFFF]"
+                    : "text-[#282828] hover:bg-[#F4F3EF]"
+                }`}
+              >
+                All ({KONET_SERVICES.length})
+              </button>
+              {KONET_SERVICES.map((svc) => (
+                <button
+                  key={svc.slug}
+                  type="button"
+                  onClick={() => setFilter(svc.slug)}
+                  className={`px-4 py-3 border-r border-b lg:border-b-0 border-[#B3B3AF] font-mono-tech text-[11px] uppercase tracking-wider transition-colors ${
+                    filter === svc.slug
+                      ? "bg-[#FA3600] text-[#FFFFFF]"
+                      : "text-[#282828] hover:bg-[#F4F3EF]"
+                  }`}
+                >
+                  [{svc.code}] {svc.shortTitle}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-      
-      <Footer />
+        </section>
+
+        {/* Ruled Service Specification Cards */}
+        <section className="border-b border-[#B3B3AF]">
+          <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF]">
+            <div className="grid grid-cols-1 lg:grid-cols-2">
+              {visibleServices.map((service, index) => (
+                <article
+                  key={service.slug}
+                  className={`p-6 md:p-10 border-b border-[#B3B3AF] ${
+                    index % 2 === 0 && visibleServices.length > 1
+                      ? "lg:border-r border-[#B3B3AF]"
+                      : ""
+                  } bg-[#F4F3EF] flex flex-col justify-between gap-6`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[#72726F] mb-3">
+                      <span className="text-[#D12D00] font-semibold">
+                        DIVISION [{service.code}]
+                      </span>
+                      <span>{service.deliverable}</span>
+                    </div>
+
+                    <InkDripReveal
+                      src={service.image}
+                      alt={service.title}
+                      aspectClass="aspect-[16/10]"
+                      className="mb-6"
+                    />
+
+                    <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl tracking-tight text-[#282828] mb-3">
+                      {service.title}
+                    </h2>
+                    <p className="text-sm md:text-base text-[#72726F] leading-relaxed mb-6">
+                      {service.description}
+                    </p>
+
+                    <div className="border-t border-[#B3B3AF]">
+                      {service.features.map((feat, fi) => (
+                        <div
+                          key={feat}
+                          className="py-2.5 border-b border-[#B3B3AF] flex items-center justify-between text-sm text-[#282828]"
+                        >
+                          <span>{feat}</span>
+                          <span className="font-mono-tech text-[10px] text-[#72726F]">
+                            0{fi + 1}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-between px-5 py-3 bg-[#FFFFFF] border border-[#282828] text-[#282828] hover:bg-[#FA3600] hover:border-[#FA3600] hover:text-[#FFFFFF] transition-colors font-mono-tech text-xs font-semibold uppercase tracking-wider"
+                  >
+                    <span>Book {service.shortTitle} Consultation</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <CTASection />
+      </main>
+
+      <Footer onReplayLoader={onReplayLoader} />
       <ScrollToTop />
     </div>
   );
