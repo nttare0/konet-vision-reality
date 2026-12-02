@@ -39,7 +39,7 @@ export const BootLoader = ({
     let closeTimer: number | undefined;
 
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / totalMs);
+      const t = Math.max(0, Math.min(1, (now - start) / totalMs));
       // Fast start to 68%, smooth climb to 100%
       const eased = t < 0.6 ? (t / 0.6) * 0.68 : 0.68 + ((t - 0.6) / 0.4) * 0.32;
       setPct(Math.round(eased * 100));
