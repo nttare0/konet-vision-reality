@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { ReactNode, useEffect, useId, useRef, useState } from "react";
 
 export const CrosshairMark = ({
   className = "",
@@ -9,8 +9,8 @@ export const CrosshairMark = ({
 }) => (
   <span
     aria-hidden="true"
-    className={`pointer-events-none select-none inline-flex items-center justify-center w-3 h-3 font-mono-tech text-[11px] leading-none ${
-      accent ? "text-[#FA3600]" : "text-[#72726F]"
+    className={`pointer-events-none select-none inline-flex items-center justify-center w-3 h-3 font-mono-tech text-[10px] leading-none ${
+      accent ? "text-[#FA3600]" : "text-[#B3B3AF]"
     } ${className}`}
   >
     +
@@ -18,8 +18,7 @@ export const CrosshairMark = ({
 );
 
 /**
- * Full-viewport 2D canvas cursor: 9px #FA3600 square + fading tail on desktop >=992px.
- * Halts requestAnimationFrame when pointer rests to avoid idle CPU load.
+ * Full-viewport 2D canvas cursor: 8px #FA3600 square + smooth fading tail on desktop >=992px.
  */
 export const DraftingCursor = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -49,6 +48,7 @@ export const DraftingCursor = () => {
     const MAX_POINTS = 14;
     let pointerX = -100;
     let pointerY = -100;
+    let cursorSize = 8;
     let isHoverInteractive = false;
     let rafId: number | null = null;
     let lastMoveTime = 0;
@@ -61,35 +61,49 @@ export const DraftingCursor = () => {
         return;
       }
 
-      // Draw fading tail
       for (let i = 1; i < trail.length; i++) {
         const p0 = trail[i - 1];
         const p1 = trail[i];
         const t = i / trail.length;
-        ctx.strokeStyle = `rgba(250, 54, 0, ${(t * t * 0.75).toFixed(3)})`;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(250, 54, 0, ${(t * t * 0.6).toFixed(3)})`;
+        ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         ctx.lineTo(p1.x, p1.y);
         ctx.stroke();
       }
 
-      // 9px square cursor
-      const size = isHoverInteractive ? 13 : 9;
+      const targetSize = isHoverInteractive ? 12 : 8;
+      cursorSize += (targetSize - cursorSize) * 0.25;
+
       ctx.fillStyle = isHoverInteractive ? "#282828" : "#FA3600";
-      ctx.fillRect(pointerX - size / 2, pointerY - size / 2, size, size);
+      ctx.fillRect(
+        pointerX - cursorSize / 2,
+        pointerY - cursorSize / 2,
+        cursorSize,
+        cursorSize
+      );
 
       if (isHoverInteractive) {
         ctx.strokeStyle = "#FA3600";
         ctx.lineWidth = 1;
-        ctx.strokeRect(pointerX - size / 2 - 2, pointerY - size / 2 - 2, size + 4, size + 4);
+        ctx.strokeRect(
+          pointerX - cursorSize / 2 - 3,
+          pointerY - cursorSize / 2 - 3,
+          cursorSize + 6,
+          cursorSize + 6
+        );
       }
 
-      if (performance.now() - lastMoveTime > 260 && trail.length > 0) {
+      if (performance.now() - lastMoveTime > 240 && trail.length > 0) {
         trail.shift();
       }
 
-      if (trail.length > 1 || performance.now() - lastMoveTime <= 260) {
+      if (
+        trail.length > 1 ||
+        performance.now() - lastMoveTime <= 240 ||
+        Math.abs(targetSize - cursorSize) > 0.2
+      ) {
         rafId = requestAnimationFrame(draw);
       } else {
         rafId = null;
@@ -142,8 +156,137 @@ export const DraftingCursor = () => {
 };
 
 /**
- * Scroll-driven line-sketch -> full photo transition with curved ink-drip SVG mask.
- * Mirrors Heron AI's signature vertical ink-seep reveal.
+ * Minimalist scroll-triggered container reveal (fade + subtle 16px upward settle).
+ */
+export const Reveal = ({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mqReduced.matches) {
+      setVisible(true);
+      return;
+    }
+
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(16px)",
+        transition: `opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+/**
+ * Masked architectural word-by-word headline entrance triggered on scroll or immediately.
+ */
+export const WordReveal = ({
+  text,
+  className = "",
+  as: Tag = "h2",
+  immediate = false,
+  staggerMs = 34,
+}: {
+  text: string;
+  className?: string;
+  as?: "h1" | "h2" | "h3" | "p";
+  immediate?: boolean;
+  staggerMs?: number;
+}) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(immediate);
+
+  useEffect(() => {
+    if (immediate) {
+      setActive(true);
+      return;
+    }
+
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mqReduced.matches) {
+      setActive(true);
+      return;
+    }
+
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [immediate]);
+
+  const words = text.split(" ");
+
+  return (
+    <div ref={ref}>
+      <Tag className={className}>
+        {words.map((word, idx) => (
+          <span
+            key={`${word}-${idx}`}
+            className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0"
+          >
+            <span
+              className={active ? "inline-block animate-word-rise" : "inline-block opacity-0 translate-y-full"}
+              style={
+                active
+                  ? { animationDelay: `${Math.min(idx * staggerMs, 420)}ms` }
+                  : undefined
+              }
+            >
+              {word}
+            </span>
+          </span>
+        ))}
+      </Tag>
+    </div>
+  );
+};
+
+/**
+ * Scroll-driven line-sketch -> full photo transition with smooth lerped curved ink-drip SVG mask.
+ * Clean, minimalist presentation without overlaid UI pills.
  */
 export const InkDripReveal = ({
   src,
@@ -162,73 +305,75 @@ export const InkDripReveal = ({
   const [progress, setProgress] = useState(0.18);
   const rawId = useId().replace(/:/g, "");
   const clipId = `ink-clip-${rawId}`;
-  const filterId = `ink-rough-${rawId}`;
 
   useEffect(() => {
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mqReduced.matches) {
-      setProgress(1.25);
+      setProgress(1.3);
       return;
     }
 
+    let current = 0.18;
+    let target = 0.18;
     let raf = 0;
-    const update = () => {
-      raf = 0;
+
+    const measureTarget = () => {
       const el = containerRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 900;
-      // Starts revealing as top enters 85% viewport; finishes when middle crosses 25%
-      const raw = (vh * 0.88 - rect.top) / (vh * 0.72);
-      const clamped = Math.max(0.08, Math.min(1.28, raw));
-      setProgress(clamped);
+      const raw = (vh * 0.9 - rect.top) / (vh * 0.7);
+      target = Math.max(0.08, Math.min(1.32, raw));
     };
 
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+    const tick = () => {
+      measureTarget();
+      const diff = target - current;
+      current += diff * 0.14;
+      setProgress(current);
+
+      if (Math.abs(diff) > 0.004) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
     };
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    const startLoop = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    measureTarget();
+    current = target;
+    setProgress(current);
+
+    window.addEventListener("scroll", startLoop, { passive: true });
+    window.addEventListener("resize", startLoop, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", startLoop);
+      window.removeEventListener("resize", startLoop);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
-  // Edge Y in normalized 0..1 SVG objectBoundingBox space; middle dips lower like seeping ink
-  const edgeY = Math.min(1.3, progress * 0.92);
-  const dipY = Math.min(1.42, edgeY + 0.18 * Math.sin(Math.min(progress, 1) * Math.PI));
+  const edgeY = Math.min(1.32, progress * 0.92);
+  const dipY = Math.min(
+    1.46,
+    edgeY + 0.17 * Math.sin(Math.min(progress, 1) * Math.PI)
+  );
+  const photoScale = 1.035 - Math.min(1, progress) * 0.035;
 
   return (
     <div
       ref={containerRef}
       className={`relative overflow-hidden border border-[#B3B3AF] bg-[#F4F3EF] ${aspectClass} ${className}`}
     >
-      {/* Hidden SVG clipPath with organic curved lower drip edge */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
-          <filter id={filterId} x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.035"
-              numOctaves="2"
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale="0.045"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
           <clipPath id={clipId} clipPathUnits="objectBoundingBox">
             <path
               d={`M -0.05,-0.05 L 1.05,-0.05 L 1.05,${edgeY.toFixed(3)} Q 0.75,${(
-                edgeY + 0.04
+                edgeY + 0.045
               ).toFixed(3)} 0.5,${dipY.toFixed(3)} Q 0.25,${(edgeY + 0.03).toFixed(
                 3
               )} -0.05,${edgeY.toFixed(3)} Z`}
@@ -237,46 +382,42 @@ export const InkDripReveal = ({
         </defs>
       </svg>
 
-      {/* Base architectural sketch / blueprint underlayer */}
+      {/* Base architectural sketch underlayer */}
       <div className="absolute inset-0">
         <img
           src={src}
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover grayscale contrast-[1.85] brightness-[1.28] opacity-35"
+          className="w-full h-full object-cover grayscale contrast-[1.8] brightness-[1.28] opacity-30"
         />
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(40,40,40,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(40,40,40,0.08) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
+              "linear-gradient(to right, rgba(40,40,40,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(40,40,40,0.06) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
           }}
         />
         {showSun && (
           <div
             aria-hidden="true"
-            className="absolute top-6 right-6 w-20 h-20 rounded-full bg-[#FA3600]/80 mix-blend-multiply"
+            className="absolute top-6 right-6 w-20 h-20 rounded-full bg-[#FA3600]/75 mix-blend-multiply"
           />
         )}
       </div>
 
-      {/* Finished photographic layer revealed from top by curved ink mask */}
+      {/* Finished photograph revealed smoothly from top */}
       <div
-        className="absolute inset-0 transition-none"
+        className="absolute inset-0"
         style={{ clipPath: `url(#${clipId})` }}
       >
         <img
           src={src}
           alt={alt}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-300 ease-out"
+          style={{ transform: `scale(${photoScale.toFixed(4)})` }}
         />
       </div>
-
-      {/* Technical corner status tag */}
-      <span className="absolute bottom-2 left-2 px-1.5 py-0.5 bg-[#F4F3EF]/90 border border-[#B3B3AF] font-mono-tech text-[10px] uppercase tracking-wider text-[#282828]">
-        [{progress >= 0.98 ? "RENDERED // 100%" : `INK_FILL // ${Math.min(99, Math.round(progress * 90))}%`}]
-      </span>
     </div>
   );
 };

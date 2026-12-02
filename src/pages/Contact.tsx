@@ -3,7 +3,7 @@ import { Send } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import { CrosshairMark, InkDripReveal } from "@/components/DraftingPrimitives";
+import { CrosshairMark, InkDripReveal, Reveal, WordReveal } from "@/components/DraftingPrimitives";
 import { KONET_META } from "@/data/konetData";
 import { useToast } from "@/hooks/use-toast";
 import contactHero from "@/assets/contact-hero.jpg";
@@ -72,54 +72,57 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
             <CrosshairMark className="absolute -bottom-[6px] -right-[6px]" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left: Title + Direct Channels (Heron contact-us left column) */}
-              <div className="lg:col-span-5 p-6 md:p-12 border-b lg:border-b-0 lg:border-r border-[#B3B3AF] flex flex-col justify-between gap-10">
+              {/* Left: Title + Direct Channels */}
+              <div className="lg:col-span-5 p-8 md:p-14 border-b lg:border-b-0 lg:border-r border-[#B3B3AF] flex flex-col justify-between gap-12">
                 <div>
-                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D12D00] mb-4">
-                    [PROJECT DISPATCH // RWANDA]
+                  <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#D12D00] mb-4">
+                    Project Dispatch · Kigali
                   </div>
-                  <h1 className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-[-0.03em] text-[#282828] mb-6">
-                    Get in touch
-                  </h1>
+                  <WordReveal
+                    as="h1"
+                    immediate
+                    text="Get in touch"
+                    className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-[-0.03em] text-[#282828] mb-6"
+                  />
                   <p className="text-base text-[#72726F] leading-relaxed">
-                    Share your site details, engineering drawings, or renovation scope. Our Kigali office responds across civil, MEP, quarry supply, and finishing divisions.
+                    Share your site details, drawings, or renovation scope. Our Kigali office responds across civil, MEP, quarry supply, and finishing divisions.
                   </p>
                 </div>
 
                 <div className="border-t border-[#B3B3AF] divide-y divide-[#B3B3AF] text-sm">
-                  <div className="py-4">
-                    <div className="font-mono-tech text-[10px] uppercase text-[#72726F] mb-1">
+                  <div className="py-5">
+                    <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-1">
                       Phone / WhatsApp
                     </div>
                     <a
                       href={`tel:${KONET_META.phone.replace(/\s+/g, "")}`}
-                      className="text-[#282828] hover:text-[#D12D00] font-medium"
+                      className="text-[#282828] hover:text-[#D12D00] font-medium transition-colors"
                     >
                       {KONET_META.phone}
                     </a>
                   </div>
 
-                  <div className="py-4">
-                    <div className="font-mono-tech text-[10px] uppercase text-[#72726F] mb-1">
-                      Email Inquiries
+                  <div className="py-5">
+                    <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-1">
+                      Email
                     </div>
                     <a
                       href={`mailto:${KONET_META.emailPrimary}`}
-                      className="text-[#282828] hover:text-[#D12D00] block font-medium"
+                      className="text-[#282828] hover:text-[#D12D00] block font-medium transition-colors"
                     >
                       {KONET_META.emailPrimary}
                     </a>
                     <a
                       href={`mailto:${KONET_META.emailSecondary}`}
-                      className="text-[#72726F] hover:text-[#D12D00] block mt-0.5"
+                      className="text-[#72726F] hover:text-[#D12D00] block mt-0.5 transition-colors"
                     >
                       {KONET_META.emailSecondary}
                     </a>
                   </div>
 
-                  <div className="py-4">
-                    <div className="font-mono-tech text-[10px] uppercase text-[#72726F] mb-1">
-                      Office &amp; Hours
+                  <div className="py-5">
+                    <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-1">
+                      Studio &amp; Hours
                     </div>
                     <div className="text-[#282828]">{KONET_META.address}</div>
                     <div className="font-mono-tech text-xs text-[#72726F] mt-1">
@@ -129,28 +132,28 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                 </div>
               </div>
 
-              {/* Right: Drafting-style Ruled Project Form */}
-              <div className="lg:col-span-7 p-6 md:p-12 bg-[#FFFFFF]">
-                <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#72726F] mb-2">
-                  [FORM // BRIEF SUBMISSION]
+              {/* Right: Minimal Ruled Project Form */}
+              <Reveal className="lg:col-span-7 p-8 md:p-14 bg-[#FFFFFF]" delay={120}>
+                <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#72726F] mb-2">
+                  Brief Submission
                 </div>
                 <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#282828] mb-8">
-                  Please fill out this form
+                  Start a conversation
                 </h2>
 
                 {submitted && (
-                  <div className="mb-6 p-4 border border-[#FA3600] bg-[#F4F3EF] text-sm text-[#282828]">
+                  <div className="mb-6 p-4 border border-[#FA3600] bg-[#F4F3EF] text-sm text-[#282828] animate-panel-enter">
                     Your brief has been formatted for WhatsApp dispatch. You can also call{" "}
                     <span className="font-mono-tech font-semibold">{KONET_META.phone}</span> directly.
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                       <label
                         htmlFor="firstName"
-                        className="block font-mono-tech text-[11px] uppercase text-[#72726F] mb-1.5"
+                        className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-2"
                       >
                         First Name *
                       </label>
@@ -162,13 +165,13 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                         value={formData.firstName}
                         onChange={handleChange}
                         placeholder="First name"
-                        className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:outline-none"
+                        className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:bg-[#FFFFFF] focus:outline-none transition-colors duration-200"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="lastName"
-                        className="block font-mono-tech text-[11px] uppercase text-[#72726F] mb-1.5"
+                        className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-2"
                       >
                         Last Name
                       </label>
@@ -179,16 +182,16 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                         value={formData.lastName}
                         onChange={handleChange}
                         placeholder="Last name"
-                        className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:outline-none"
+                        className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:bg-[#FFFFFF] focus:outline-none transition-colors duration-200"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                       <label
                         htmlFor="email"
-                        className="block font-mono-tech text-[11px] uppercase text-[#72726F] mb-1.5"
+                        className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-2"
                       >
                         Email *
                       </label>
@@ -200,15 +203,15 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="name@company.rw"
-                        className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:outline-none"
+                        className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:bg-[#FFFFFF] focus:outline-none transition-colors duration-200"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="phone"
-                        className="block font-mono-tech text-[11px] uppercase text-[#72726F] mb-1.5"
+                        className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-2"
                       >
-                        Phone Number
+                        Phone
                       </label>
                       <input
                         id="phone"
@@ -217,7 +220,7 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+250 ..."
-                        className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:outline-none"
+                        className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:bg-[#FFFFFF] focus:outline-none transition-colors duration-200"
                       />
                     </div>
                   </div>
@@ -225,9 +228,9 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                   <div>
                     <label
                       htmlFor="subject"
-                      className="block font-mono-tech text-[11px] uppercase text-[#72726F] mb-1.5"
+                      className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-2"
                     >
-                      Project Scope / Subject
+                      Project Scope
                     </label>
                     <input
                       id="subject"
@@ -236,14 +239,14 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="e.g. Commercial HVAC, Civil Works, Residential Build"
-                      className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:outline-none"
+                      className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:bg-[#FFFFFF] focus:outline-none transition-colors duration-200"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="message"
-                      className="block font-mono-tech text-[11px] uppercase text-[#72726F] mb-1.5"
+                      className="block font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F] mb-2"
                     >
                       Message *
                     </label>
@@ -255,19 +258,19 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Describe site location, project size, and timeline..."
-                      className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:outline-none resize-y"
+                      className="w-full px-3.5 py-3 bg-[#F4F3EF] border border-[#B3B3AF] text-sm text-[#282828] placeholder:text-[#72726F] focus:border-[#FA3600] focus:bg-[#FFFFFF] focus:outline-none resize-y transition-colors duration-200"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#FA3600] text-[#FFFFFF] hover:bg-[#282828] transition-colors font-mono-tech text-xs font-semibold uppercase tracking-wider"
+                    className="group w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#FA3600] text-[#FFFFFF] hover:bg-[#282828] transition-colors duration-300 font-mono-tech text-xs font-semibold uppercase tracking-wider"
                   >
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                     <span>Submit Project Inquiry</span>
                   </button>
                 </form>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -276,10 +279,7 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
         <section className="border-b border-[#B3B3AF]">
           <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF]">
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-5 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-[#B3B3AF]">
-                <div className="font-mono-tech text-[11px] uppercase text-[#72726F] mb-3">
-                  [KIGALI STUDIO // GIKONDO]
-                </div>
+              <div className="lg:col-span-5 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-[#B3B3AF]">
                 <InkDripReveal
                   src={contactHero}
                   alt="KONET Kigali office and engineering consultation"
@@ -287,10 +287,7 @@ const Contact = ({ onReplayLoader }: { onReplayLoader?: () => void }) => {
                 />
               </div>
 
-              <div className="lg:col-span-7 p-6 md:p-8 bg-[#FFFFFF]">
-                <div className="font-mono-tech text-[11px] uppercase text-[#72726F] mb-3">
-                  [SITE COORDINATES // KK 31 AVE, KIGALI]
-                </div>
+              <div className="lg:col-span-7 p-8 md:p-10 bg-[#FFFFFF]">
                 <div className="border border-[#B3B3AF] h-72 sm:h-80 overflow-hidden">
                   <iframe
                     title="KONET Kigali Location Map"

@@ -4,14 +4,13 @@
 
 @layer base {
   :root {
-    /* Drafting-sheet palette modeled on Heron AI */
     --paper: 45 20% 94%;          /* #F4F3EF */
     --paper-pure: 0 0% 100%;      /* #FFFFFF */
     --ink: 0 0% 16%;              /* #282828 */
     --ink-muted: 60 2% 44%;       /* #72726F */
     --rule: 60 3% 69%;            /* #B3B3AF */
     --vermilion: 13 100% 49%;     /* #FA3600 */
-    --vermilion-aa: 13 100% 41%;  /* #D12D00 - AA text contrast on white/paper */
+    --vermilion-aa: 13 100% 41%;  /* #D12D00 */
 
     --background: 45 20% 94%;
     --foreground: 0 0% 16%;
@@ -41,9 +40,17 @@
   }
 
   html {
-    scroll-behavior: smooth;
     background-color: #F4F3EF;
     color: #282828;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
   }
 
   body {
@@ -67,12 +74,11 @@
 
 /* Custom drafting scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #F4F3EF;
-  border-left: 1px solid #B3B3AF;
 }
 ::-webkit-scrollbar-thumb {
   background: #282828;
@@ -81,12 +87,12 @@
   background: #FA3600;
 }
 
-/* Drafting paper subtle dot/grain & perimeter ruler ticks */
+/* Quiet drafting paper texture */
 .drafting-paper {
   background-color: #F4F3EF;
   background-image:
-    radial-gradient(rgba(40, 40, 40, 0.04) 1px, transparent 0);
-  background-size: 16px 16px;
+    radial-gradient(rgba(40, 40, 40, 0.032) 1px, transparent 0);
+  background-size: 20px 20px;
 }
 
 .ruler-ticks-x {
@@ -95,17 +101,7 @@
     #B3B3AF 0px,
     #B3B3AF 1px,
     transparent 1px,
-    transparent 10px
-  );
-}
-
-.ruler-ticks-y {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    #B3B3AF 0px,
-    #B3B3AF 1px,
-    transparent 1px,
-    transparent 10px
+    transparent 12px
   );
 }
 
@@ -131,17 +127,17 @@
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 28s linear infinite;
+  animation: ticker-scroll 34s linear infinite;
 }
 
 .animate-ticker:hover {
   animation-play-state: paused;
 }
 
-/* Line redraw on card hover */
+/* Line redraw on hover */
 @keyframes draw-stroke {
   0% {
-    stroke-dashoffset: 120;
+    stroke-dashoffset: 140;
   }
   100% {
     stroke-dashoffset: 0;
@@ -149,31 +145,140 @@
 }
 
 .group:hover .redraw-path {
-  stroke-dasharray: 120;
-  animation: draw-stroke 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  stroke-dasharray: 140;
+  animation: draw-stroke 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Clip-path page window transition */
-@keyframes sheet-open {
-  from {
-    clip-path: inset(44% 0 44% 0);
+/* Elevation self-draw entrance */
+@keyframes blueprint-draw {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0.2;
   }
-  to {
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-blueprint-draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: blueprint-draw 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Continuous flowing MEP / egress route trace */
+@keyframes route-flow {
+  0% {
+    stroke-dashoffset: 40;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-route-flow {
+  animation: route-flow 1.4s linear infinite;
+}
+
+/* Active node subtle pulse */
+@keyframes node-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.12;
+  }
+}
+
+.animate-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Architectural page curtain open */
+@keyframes sheet-open {
+  0% {
+    opacity: 0;
+    clip-path: inset(3% 0 3% 0);
+  }
+  100% {
+    opacity: 1;
     clip-path: inset(0% 0 0% 0);
   }
 }
 
 .animate-sheet-open {
-  animation: sheet-open 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sheet-open 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Panel & tab transition */
+@keyframes panel-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panel-enter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hero inspection callout pop */
+@keyframes callout-pop {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+  }
+}
+
+.animate-callout-pop {
+  animation: callout-pop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Masked word rise */
+@keyframes word-rise {
+  0% {
+    transform: translateY(112%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.animate-word-rise {
+  animation: word-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .animate-ticker,
   .animate-sheet-open,
+  .animate-blueprint-draw,
+  .animate-route-flow,
+  .animate-node-pulse,
+  .animate-panel-enter,
+  .animate-callout-pop,
+  .animate-word-rise,
   .group:hover .redraw-path {
     animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }

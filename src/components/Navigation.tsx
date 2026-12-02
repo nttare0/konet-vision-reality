@@ -16,30 +16,30 @@ const Navigation = () => {
   const { pathname } = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F4F3EF]/95 backdrop-blur-sm border-b border-[#B3B3AF]">
+    <header className="sticky top-0 z-50 bg-[#F4F3EF]/90 backdrop-blur-md border-b border-[#B3B3AF]">
       <div className="max-w-[1440px] mx-auto border-x border-[#B3B3AF] relative">
         <CrosshairMark className="absolute -bottom-[6px] -left-[6px]" />
         <CrosshairMark className="absolute -bottom-[6px] -right-[6px]" />
 
-        <div className="grid grid-cols-12 items-stretch min-h-[60px]">
+        <div className="grid grid-cols-12 items-stretch min-h-[56px]">
           {/* Brand cell */}
           <Link
             to="/"
             onClick={() => setIsMenuOpen(false)}
-            className="col-span-8 md:col-span-4 px-4 md:px-6 py-2.5 flex items-center gap-3 border-r border-[#B3B3AF] hover:bg-[#FFFFFF] transition-colors"
+            className="col-span-8 md:col-span-4 px-5 md:px-7 py-2.5 flex items-center gap-3 border-r border-[#B3B3AF] hover:bg-[#FFFFFF]/70 transition-colors duration-300"
           >
             <img
               src="/lovable-uploads/1dfa864c-e1de-46b2-b464-be0f0ea2c80c.png"
               alt="KONET emblem"
-              className="w-9 h-9 object-contain shrink-0 contrast-125"
+              className="w-8 h-8 object-contain shrink-0 contrast-125"
             />
-            <div className="min-w-0">
-              <div className="font-display font-bold text-lg tracking-tight text-[#282828] leading-none">
+            <div className="flex items-baseline gap-2.5 min-w-0">
+              <span className="font-display font-bold text-base tracking-tight text-[#282828]">
                 {KONET_META.name}
-              </div>
-              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#72726F] mt-1 truncate">
-                {KONET_META.tagline} · Kigali, RW
-              </div>
+              </span>
+              <span className="hidden sm:inline font-mono-tech text-[10px] uppercase tracking-wider text-[#72726F] truncate">
+                Kigali, RW
+              </span>
             </div>
           </Link>
 
@@ -54,16 +54,16 @@ const Navigation = () => {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`px-4 flex items-center justify-between border-r border-[#B3B3AF] font-mono-tech text-xs uppercase tracking-wider transition-colors ${
+                  className={`group relative px-4 flex items-center justify-center border-r border-[#B3B3AF] font-mono-tech text-[11px] uppercase tracking-widest transition-colors duration-300 ${
                     active
                       ? "bg-[#FFFFFF] text-[#D12D00] font-semibold"
-                      : "text-[#282828] hover:bg-[#FFFFFF]"
+                      : "text-[#282828] hover:bg-[#FFFFFF]/60"
                   }`}
                 >
                   <span>{item.label}</span>
                   <span
-                    className={`w-1.5 h-1.5 ${
-                      active ? "bg-[#FA3600]" : "bg-transparent"
+                    className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#FA3600] origin-left transition-transform duration-300 ease-out ${
+                      active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     }`}
                   />
                 </Link>
@@ -74,10 +74,10 @@ const Navigation = () => {
           {/* Desktop Contact CTA cell */}
           <Link
             to="/contact"
-            className="hidden md:flex md:col-span-2 items-center justify-between px-5 bg-[#FA3600] text-[#FFFFFF] hover:bg-[#282828] transition-colors font-mono-tech text-xs font-semibold uppercase tracking-wider"
+            className="group hidden md:flex md:col-span-2 items-center justify-between px-5 bg-[#FA3600] text-[#FFFFFF] hover:bg-[#282828] transition-colors duration-300 font-mono-tech text-[11px] font-semibold uppercase tracking-wider"
           >
-            <span>Contact Us</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Start Project</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
 
           {/* Mobile Menu Toggle */}
@@ -95,7 +95,7 @@ const Navigation = () => {
 
         {/* Mobile ruled drawer */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-[#B3B3AF] bg-[#F4F3EF]">
+          <div className="md:hidden border-t border-[#B3B3AF] bg-[#F4F3EF] animate-callout-pop">
             {NAV_ITEMS.map((item, idx) => {
               const active = pathname === item.to;
               return (
@@ -108,7 +108,7 @@ const Navigation = () => {
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span className="text-[#72726F]">[0{idx + 1}]</span>
+                  <span className="text-[#72726F]">0{idx + 1}</span>
                 </Link>
               );
             })}
@@ -117,7 +117,7 @@ const Navigation = () => {
               onClick={() => setIsMenuOpen(false)}
               className="flex items-center justify-between px-5 py-4 bg-[#FA3600] text-[#FFFFFF] font-mono-tech text-xs font-semibold uppercase tracking-wider"
             >
-              <span>Contact Us</span>
+              <span>Start Project</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
