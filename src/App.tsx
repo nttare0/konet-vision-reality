@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
+import { ScrollProgress } from "@/components/DraftingPrimitives";
 import Index from "./pages/Index";
 import Services from "./pages/Services";
 import About from "./pages/About";
@@ -59,6 +60,7 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <ScrollProgress />
         <BrowserRouter>
           <SmoothScrollManager />
           <Routes>

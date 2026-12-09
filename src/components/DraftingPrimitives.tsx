@@ -1,6 +1,114 @@
 import { ReactNode, useEffect, useId, useRef, useState } from "react";
 
 /**
+ * Minimalist 2px fixed top scroll-progress hairline with smooth lerp.
+ */
+export const ScrollProgress = () => {
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mqReduced.matches) return;
+
+    let current = 0;
+    let raf = 0;
+
+    const tick = () => {
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight || 1;
+      const target = Math.max(0, Math.min(1, window.scrollY / max));
+      current += (target - current) * 0.16;
+
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${current.toFixed(4)})`;
+      }
+
+      if (Math.abs(target - current) > 0.002) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    tick();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none"
+    >
+      <div
+        ref={barRef}
+        className="h-full w-full bg-[#FA3600] origin-left"
+        style={{ transform: "scaleX(0)" }}
+      />
+    </div>
+  );
+};
+
+/**
+ * Hairline horizontal divider that draws smoothly from left to right when visible.
+ */
+export const RuleReveal = ({
+  className = "",
+  delay = 0,
+}: {
+  className?: string;
+  delay?: number;
+}) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [drawn, setDrawn] = useState(false);
+
+  useEffect(() => {
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mqReduced.matches) {
+      setDrawn(true);
+      return;
+    }
+
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setDrawn(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={`h-px w-full bg-[#DCDAD3] origin-left ${className}`}
+      style={{
+        transform: drawn ? "scaleX(1)" : "scaleX(0)",
+        transition: `transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
+      }}
+    />
+  );
+};
+
+/**
  * Minimalist scroll-triggered reveal (fade + subtle 14px upward settle).
  */
 export const Reveal = ({
@@ -209,7 +317,7 @@ export const InkDripReveal = ({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-[#EAE8E1] ${aspectClass} ${className}`}
+      className={`group relative overflow-hidden bg-[#EAE8E1] ${aspectClass} ${className}`}
     >
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
@@ -235,7 +343,7 @@ export const InkDripReveal = ({
 
       {/* Full photograph revealed smoothly */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         style={{ clipPath: `url(#${clipId})` }}
       >
         <img

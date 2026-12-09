@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { KONET_SERVICES } from "@/data/konetData";
-import { InkDripReveal, Reveal, WordReveal } from "./DraftingPrimitives";
+import { InkDripReveal, Reveal, RuleReveal, WordReveal } from "./DraftingPrimitives";
 
 const ServicesShowcase = () => {
   const [selectedSlug, setSelectedSlug] = useState(KONET_SERVICES[0].slug);
@@ -12,7 +12,7 @@ const ServicesShowcase = () => {
   return (
     <section id="services" className="border-b border-[#DCDAD3] bg-[#FFFFFF]">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 mb-12 border-b border-[#DCDAD3]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10">
           <WordReveal
             as="h2"
             text="Eight divisions on one drawing"
@@ -27,8 +27,10 @@ const ServicesShowcase = () => {
           </Link>
         </div>
 
+        <RuleReveal className="mb-12" />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Quiet Vertical Index */}
+          {/* Quiet Vertical Index with Animated Active Bar */}
           <Reveal className="lg:col-span-5 divide-y divide-[#DCDAD3] border-y border-[#DCDAD3]">
             {KONET_SERVICES.map((svc) => {
               const active = svc.slug === activeService.slug;
@@ -37,8 +39,16 @@ const ServicesShowcase = () => {
                   key={svc.slug}
                   type="button"
                   onClick={() => setSelectedSlug(svc.slug)}
-                  className="w-full py-4 flex items-center justify-between gap-4 text-left group transition-colors"
+                  className={`relative w-full py-4 pl-4 pr-2 flex items-center justify-between gap-4 text-left group transition-all duration-300 ${
+                    active ? "bg-[#F4F3EF]/70" : "hover:bg-[#F4F3EF]/40"
+                  }`}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-0 bottom-0 w-[2px] bg-[#FA3600] transition-transform duration-300 origin-top ${
+                      active ? "scale-y-100" : "scale-y-0 group-hover:scale-y-50"
+                    }`}
+                  />
                   <div className="flex items-baseline gap-4">
                     <span
                       className={`font-mono-tech text-xs transition-colors ${
@@ -48,9 +58,9 @@ const ServicesShowcase = () => {
                       {svc.code}
                     </span>
                     <span
-                      className={`font-display text-lg uppercase tracking-tight transition-colors ${
+                      className={`font-display text-lg uppercase tracking-tight transition-transform duration-300 group-hover:translate-x-1 ${
                         active
-                          ? "font-bold text-[#282828]"
+                          ? "font-bold text-[#282828] translate-x-1"
                           : "font-medium text-[#72726F] group-hover:text-[#282828]"
                       }`}
                     >

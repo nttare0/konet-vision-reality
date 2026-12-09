@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import engineeringDesign from "@/assets/engineering-design.jpg";
-import { InkDripReveal, Reveal, WordReveal } from "./DraftingPrimitives";
+import { InkDripReveal, Reveal, RuleReveal, WordReveal } from "./DraftingPrimitives";
 
 const ManifestoSection = () => {
   return (
@@ -23,7 +23,9 @@ const ManifestoSection = () => {
               className="font-display font-semibold uppercase text-2xl sm:text-3xl md:text-4xl leading-[1.08] tracking-[-0.025em] text-[#282828]"
             />
 
-            <Reveal className="pt-8 border-t border-[#DCDAD3] flex flex-wrap items-center justify-between gap-6">
+            <RuleReveal />
+
+            <Reveal className="flex flex-wrap items-center justify-between gap-6">
               <p className="text-sm md:text-base text-[#72726F] max-w-md leading-relaxed">
                 Founded in 2013 in Kigali, serving residential, commercial, and infrastructure builds nationwide.
               </p>

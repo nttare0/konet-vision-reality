@@ -51,26 +51,38 @@ const Services = () => {
               <button
                 type="button"
                 onClick={() => setFilter("all")}
-                className={`font-mono-tech text-xs uppercase tracking-widest transition-colors ${
+                className={`relative pb-1 font-mono-tech text-xs uppercase tracking-widest transition-colors ${
                   filter === "all"
                     ? "text-[#FA3600] font-semibold"
                     : "text-[#72726F] hover:text-[#282828]"
                 }`}
               >
                 All
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#FA3600] transition-transform duration-300 origin-left ${
+                    filter === "all" ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
               </button>
               {KONET_SERVICES.map((svc) => (
                 <button
                   key={svc.slug}
                   type="button"
                   onClick={() => setFilter(svc.slug)}
-                  className={`font-mono-tech text-xs uppercase tracking-widest transition-colors ${
+                  className={`relative pb-1 font-mono-tech text-xs uppercase tracking-widest transition-colors ${
                     filter === svc.slug
                       ? "text-[#FA3600] font-semibold"
                       : "text-[#72726F] hover:text-[#282828]"
                   }`}
                 >
                   {svc.shortTitle}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#FA3600] transition-transform duration-300 origin-left ${
+                      filter === svc.slug ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
                 </button>
               ))}
             </div>

@@ -1,6 +1,6 @@
 import { KONET_STATS, WORKFLOW_STAGES } from "@/data/konetData";
 import { useCountUp } from "@/hooks/useCountUp";
-import { Reveal, WordReveal } from "./DraftingPrimitives";
+import { Reveal, RuleReveal, WordReveal } from "./DraftingPrimitives";
 
 const StatItem = ({
   stat,
@@ -26,17 +26,19 @@ const StatItem = ({
 const WorkflowSteps = () => {
   return (
     <section className="border-b border-[#DCDAD3] bg-[#FFFFFF]">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28 space-y-16">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28 space-y-14">
         <WordReveal
           as="h2"
           text="Four stages from site survey to handover"
           className="font-display font-bold uppercase text-3xl sm:text-4xl md:text-5xl leading-[0.98] tracking-[-0.03em] text-[#282828] max-w-2xl"
         />
 
+        <RuleReveal />
+
         {/* Quiet 4-Column Editorial Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-t border-[#DCDAD3] pt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {WORKFLOW_STAGES.map((stage, idx) => (
-            <Reveal key={stage.step} delay={idx * 70} className="space-y-3">
+            <Reveal key={stage.step} delay={idx * 85} className="space-y-3">
               <div className="font-mono-tech text-xs text-[#FA3600]">
                 {stage.step}
               </div>
@@ -50,8 +52,10 @@ const WorkflowSteps = () => {
           ))}
         </div>
 
+        <RuleReveal delay={120} />
+
         {/* Clean Baseline Metrics */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 border-t border-[#DCDAD3] pt-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
           {KONET_STATS.map((stat, idx) => (
             <StatItem key={stat.code} stat={stat} idx={idx} />
           ))}
