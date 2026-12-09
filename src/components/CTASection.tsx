@@ -10,21 +10,21 @@ const CTASection = () => {
           <div className="lg:col-span-8">
             <WordReveal
               as="h2"
-              text="See what KONET can build for your site"
+              text="Build with KONET"
               className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-[-0.03em] text-[#282828]"
             />
           </div>
 
           <Reveal className="lg:col-span-4 space-y-6" delay={140}>
-            <p className="text-base text-[#72726F] leading-relaxed">
-              Share your site location or drawings. Our Kigali engineers respond with a clear build schedule.
+            <p className="text-base text-[#72726F]">
+              Send your site location or drawings.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/contact"
                 className="group inline-flex items-center gap-3 px-6 py-3.5 bg-[#FA3600] text-[#FFFFFF] hover:bg-[#282828] transition-colors duration-300 font-mono-tech text-xs font-medium uppercase tracking-widest"
               >
-                <span>Contact Us</span>
+                <span>Contact</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <a

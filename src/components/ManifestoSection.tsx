@@ -11,7 +11,7 @@ const ManifestoSection = () => {
           <div className="lg:col-span-5">
             <InkDripReveal
               src={engineeringDesign}
-              alt="KONET engineering team reviewing architectural drawings"
+              alt="Architectural drawings and drafting tools"
               aspectClass="aspect-[4/4.2]"
             />
           </div>
@@ -19,15 +19,15 @@ const ManifestoSection = () => {
           <div className="lg:col-span-7 space-y-10">
             <WordReveal
               as="h2"
-              text="Construction shouldn't stall between disconnected subcontractors. KONET delivers civil works, quarry supply, MEP systems, and commissioning under one roof."
-              className="font-display font-semibold uppercase text-2xl sm:text-3xl md:text-4xl leading-[1.08] tracking-[-0.025em] text-[#282828]"
+              text="One contractor from excavation to commissioning."
+              className="font-display font-semibold uppercase text-2xl sm:text-3xl md:text-4xl leading-[1.05] tracking-[-0.025em] text-[#282828]"
             />
 
             <RuleReveal />
 
             <Reveal className="flex flex-wrap items-center justify-between gap-6">
-              <p className="text-sm md:text-base text-[#72726F] max-w-md leading-relaxed">
-                Founded in 2013 in Kigali, serving residential, commercial, and infrastructure builds nationwide.
+              <p className="text-sm md:text-base text-[#72726F]">
+                Founded in 2013 · Kigali, Rwanda.
               </p>
               <Link
                 to="/about"

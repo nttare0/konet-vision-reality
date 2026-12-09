@@ -74,8 +74,8 @@ const Contact = () => {
                   text="Get in touch"
                   className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-[-0.03em] text-[#282828]"
                 />
-                <p className="text-base text-[#72726F] leading-relaxed">
-                  Share your site details, drawings, or renovation scope. Our Kigali team responds across civil, MEP, quarry supply, and finishing divisions.
+                <p className="text-base text-[#72726F]">
+                  Send your site details or drawings.
                 </p>
               </div>
 

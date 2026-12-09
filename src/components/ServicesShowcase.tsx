@@ -15,7 +15,7 @@ const ServicesShowcase = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10">
           <WordReveal
             as="h2"
-            text="Eight divisions on one drawing"
+            text="Eight divisions"
             className="font-display font-bold uppercase text-3xl sm:text-4xl md:text-5xl leading-[0.98] tracking-[-0.03em] text-[#282828]"
           />
           <Link
@@ -30,7 +30,6 @@ const ServicesShowcase = () => {
         <RuleReveal className="mb-12" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Quiet Vertical Index with Animated Active Bar */}
           <Reveal className="lg:col-span-5 divide-y divide-[#DCDAD3] border-y border-[#DCDAD3]">
             {KONET_SERVICES.map((svc) => {
               const active = svc.slug === activeService.slug;
@@ -79,7 +78,6 @@ const ServicesShowcase = () => {
             })}
           </Reveal>
 
-          {/* Clean Active Preview */}
           <div key={activeService.slug} className="lg:col-span-7 space-y-8 animate-panel-enter">
             <InkDripReveal
               src={activeService.image}
@@ -87,16 +85,16 @@ const ServicesShowcase = () => {
               aspectClass="aspect-[16/10]"
             />
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl tracking-tight text-[#282828]">
                 {activeService.title}
               </h3>
-              <p className="text-base text-[#72726F] leading-relaxed max-w-xl">
+              <p className="text-base text-[#72726F]">
                 {activeService.description}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-4 border-t border-[#DCDAD3] text-sm text-[#282828]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 pt-4 border-t border-[#DCDAD3] text-sm text-[#282828]">
               {activeService.features.map((feat) => (
                 <div key={feat} className="py-1">
                   {feat}

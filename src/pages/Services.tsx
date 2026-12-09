@@ -28,13 +28,13 @@ const Services = () => {
                 <WordReveal
                   as="h1"
                   immediate
-                  text="Integrated construction and MEP disciplines"
+                  text="Eight construction divisions"
                   className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-[-0.03em] text-[#282828]"
                 />
               </div>
               <Reveal className="lg:col-span-5 space-y-6" delay={120}>
-                <p className="text-base text-[#72726F] leading-relaxed">
-                  From geotechnical planning and structural design to HVAC, electrical distribution, fire protection, quarry supply, and interiors.
+                <p className="text-base text-[#72726F]">
+                  Design, MEP, quarry supply, and finishing.
                 </p>
                 <Link
                   to="/contact"

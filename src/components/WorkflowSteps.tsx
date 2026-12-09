@@ -29,7 +29,7 @@ const WorkflowSteps = () => {
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28 space-y-14">
         <WordReveal
           as="h2"
-          text="Four stages from site survey to handover"
+          text="How we build"
           className="font-display font-bold uppercase text-3xl sm:text-4xl md:text-5xl leading-[0.98] tracking-[-0.03em] text-[#282828] max-w-2xl"
         />
 

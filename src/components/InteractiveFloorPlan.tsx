@@ -172,7 +172,7 @@ const InteractiveFloorPlan = () => {
           <div className="lg:col-span-5 space-y-10">
             <WordReveal
               as="h2"
-              text="Coordinated across every discipline"
+              text="MEP & safety on one plan"
               className="font-display font-bold uppercase text-3xl sm:text-4xl leading-[0.98] tracking-[-0.03em] text-[#282828]"
             />
 

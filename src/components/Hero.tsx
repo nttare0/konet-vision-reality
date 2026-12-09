@@ -7,7 +7,6 @@ import { Reveal, WordReveal } from "./DraftingPrimitives";
 const Hero = () => {
   const svgWrapRef = useRef<HTMLDivElement>(null);
 
-  // Subtle pointer & scroll parallax on the minimalist elevation drawing
   useEffect(() => {
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mqReduced.matches) return;
@@ -44,10 +43,8 @@ const Hero = () => {
     };
 
     const onMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 14;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 8;
-      targetX = nx;
-      targetY = ny;
+      targetX = (e.clientX / window.innerWidth - 0.5) * 14;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 8;
       startLoop();
     };
 
@@ -63,7 +60,6 @@ const Hero = () => {
   return (
     <section id="home" className="border-b border-[#DCDAD3] bg-[#F4F3EF] overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-14 pb-20 md:pt-20 md:pb-28">
-        {/* Clean Self-Drawing Architectural Elevation with Subtle Parallax */}
         <div ref={svgWrapRef} className="mb-14 md:mb-20 will-change-transform">
           <svg
             viewBox="0 0 1120 340"
@@ -112,20 +108,19 @@ const Hero = () => {
           </svg>
         </div>
 
-        {/* Minimal Split Title Block */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
           <div className="lg:col-span-7">
             <WordReveal
               as="h1"
               immediate
-              text="Building dreams into reality across Rwanda"
-              className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-[62px] leading-[0.95] tracking-[-0.03em] text-[#282828]"
+              text="Vision to reality"
+              className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-[64px] leading-[0.94] tracking-[-0.03em] text-[#282828]"
             />
           </div>
 
           <Reveal className="lg:col-span-5 space-y-8" delay={140}>
             <p className="text-base md:text-lg text-[#72726F] leading-relaxed">
-              {KONET_META.motto} Integrated civil, MEP, quarry supply, and design-build delivery from Kigali to every province.
+              {KONET_META.motto}
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -133,14 +128,14 @@ const Hero = () => {
                 to="/services"
                 className="group inline-flex items-center gap-3 px-6 py-3.5 bg-[#282828] text-[#FFFFFF] hover:bg-[#FA3600] transition-colors duration-300 font-mono-tech text-xs font-medium uppercase tracking-widest"
               >
-                <span>Explore Services</span>
+                <span>Services</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-3 px-6 py-3.5 border border-[#282828] text-[#282828] hover:bg-[#282828] hover:text-[#FFFFFF] transition-colors duration-300 font-mono-tech text-xs font-medium uppercase tracking-widest"
               >
-                <span>Start a Project</span>
+                <span>Contact</span>
               </Link>
             </div>
           </Reveal>
