@@ -1,0 +1,65 @@
+{
+  "source": "https://heronaiapp.com/",
+  "tokens": {
+    "spacing": {
+      "scale": [4, 8, 16, 24, 32, 48, 64, 96],
+      "base_unit": 8
+    },
+    "typography": {
+      "families": ["BT Grotesk", "Geist Mono"],
+      "scale": [
+        { "role": "hero", "size": "64px", "weight": "700", "family": "BT Grotesk" },
+        { "role": "h1", "size": "48px", "weight": "700", "family": "BT Grotesk" },
+        { "role": "h2", "size": "36px", "weight": "600", "family": "BT Grotesk" },
+        { "role": "body", "size": "16px", "weight": "400", "family": "BT Grotesk" },
+        { "role": "label", "size": "12px", "weight": "500", "family": "Geist Mono" }
+      ]
+    },
+    "colors": [
+      { "role": "background", "value": "#F4F3EF" },
+      { "role": "surface", "value": "#FFFFFF" },
+      { "role": "text-primary", "value": "#282828" },
+      { "role": "text-secondary", "value": "#72726F" },
+      { "role": "border-rule", "value": "#B3B3AF" },
+      { "role": "accent", "value": "#FA3600" }
+    ],
+    "radius": ["0px"],
+    "shadows": ["none"],
+    "image_ratios": [
+      { "usage": "hero", "ratio": "16:9" },
+      { "usage": "feature", "ratio": "4:3" },
+      { "usage": "avatar", "ratio": "3:4" }
+    ],
+    "grid": { "max_width": "1440px", "columns": 12, "gutter": "0px" }
+  },
+  "taste": [
+    {
+      "name": "Drafting Sheet Grid Over Card Containers",
+      "trigger": "When structuring multi-section marketing and product content",
+      "decision": "Chose zero-gap 1px #B3B3AF bordered cells with corner + crosshairs over floating rounded cards",
+      "reason": "Architects read specifications inside ruled title blocks and drawing sheets; continuous grid hairlines turn the whole viewport into one physical sheet rather than stacked web boxes.",
+      "evidence": ["0px border-radius across all containers", "0px grid gutter with 1px #B3B3AF dividers", "perimeter ruler ticks and + registration marks"]
+    },
+    {
+      "name": "Alert-Only Vermilion Signal",
+      "trigger": "When picking an accent budget for interactive triggers and AI findings",
+      "decision": "Chose reserving #FA3600 strictly for active issues, selection marquee, cursor, and primary CONTACT US button over spreading brand color across headings and backgrounds",
+      "reason": "In drawing redlines, red marks only what requires immediate action; keeping 95% of the sheet in #F4F3EF paper and #282828 charcoal makes every interactive finding read immediately.",
+      "evidence": ["#F4F3EF paper base", "#282828 ink", "#FA3600 confined to violation cards, cursor, loading rule, and CTA"]
+    },
+    {
+      "name": "Zero-Easing Tool Physics",
+      "trigger": "When implementing the cursor crosshair and drag-to-select inspection box",
+      "decision": "Chose direct 1:1 pointer tracking for the drag marquee over spring-eased motion",
+      "reason": "Heavy easing makes a selection box feel like decorative animation, whereas instant coordinate response makes the webpage behave like CAD drafting software.",
+      "evidence": ["live X/Y pixel readout beside crosshair", "2px drag threshold with immediate rectangular bounds"]
+    },
+    {
+      "name": "Restraint: Flat 0px Elevation",
+      "trigger": "When separating foreground overlays, violation alerts, and grid panels",
+      "decision": "Chose flat planes bounded by 1px solid borders and no box-shadows over drop-shadow depth",
+      "reason": "Physical drafting paper has no drop shadows; eliminating shadows preserves the ink-on-paper flatness across both static sections and interactive popovers.",
+      "evidence": ["shadows: none", "radius: 0px", "solid #FA3600 or #B3B3AF 1px borders"]
+    }
+  ]
+}

@@ -1,22 +1,28 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 export const useCountUp = (
   end: number,
-  duration: number = 2000,
+  duration: number = 1400,
   start: number = 0
 ) => {
-  const [count, setCount] = useState(start);
-  const [isVisible, setIsVisible] = useState(false);
+  const [count, setCount] = useState(end);
+  const [hasAnimated, setHasAnimated] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mqReduced.matches) {
+      setCount(end);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
+        if (entry.isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0 }
     );
 
     if (ref.current) {
@@ -24,22 +30,19 @@ export const useCountUp = (
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [end, hasAnimated]);
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!hasAnimated) return;
 
     let startTime: number | null = null;
-    let animationFrame: number;
+    let animationFrame = 0;
 
     const animate = (currentTime: number) => {
       if (startTime === null) startTime = currentTime;
-      const progress = Math.min((currentTime - startTime) / duration, 1);
-      
+      const progress = Math.max(0, Math.min(1, (currentTime - startTime) / duration));
       const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-      const currentCount = start + (end - start) * easeOutQuart;
-      
-      setCount(currentCount);
+      setCount(start + (end - start) * easeOutQuart);
 
       if (progress < 1) {
         animationFrame = requestAnimationFrame(animate);
@@ -47,13 +50,8 @@ export const useCountUp = (
     };
 
     animationFrame = requestAnimationFrame(animate);
-
-    return () => {
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-      }
-    };
-  }, [isVisible, end, start, duration]);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [hasAnimated, end, start, duration]);
 
   return { count, ref };
 };

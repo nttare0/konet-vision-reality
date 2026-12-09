@@ -1,106 +1,200 @@
-import { Phone, Mail, MapPin, Instagram, Twitter, Linkedin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { KONET_META } from "@/data/konetData";
 
 const Footer = () => {
-  return <footer className="bg-konet-navy text-white py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 flex items-center justify-center">
-                <img src="/lovable-uploads/1dfa864c-e1de-46b2-b464-be0f0ea2c80c.png" alt="KONET Logo" className="w-full h-full object-contain" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold">KONET</h1>
-                <p className="text-sm text-white/70">Vision to Reality</p>
-              </div>
-            </div>
-            <p className="text-white/80 mb-4 max-w-md">
-              Transforming architectural visions into exceptional structures. Your trusted construction partner for building dreams into reality.
-            </p>
-            <div className="flex space-x-4">
-              <a href="https://www.instagram.com/konet_2013/" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-konet-electric transition-colors">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-white/60 hover:text-konet-electric transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-white/60 hover:text-konet-electric transition-colors">
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-          
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link 
-                  to="/" 
-                  className="text-white/80 hover:text-konet-electric transition-colors"
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/services" 
-                  className="text-white/80 hover:text-konet-electric transition-colors"
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                >
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/about" 
-                  className="text-white/80 hover:text-konet-electric transition-colors"
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/contact" 
-                  className="text-white/80 hover:text-konet-electric transition-colors"
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-          
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Contact Info</h3>
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <Phone className="w-4 h-4 text-konet-electric" />
-                <span className="text-white/80">+250 786 043 756
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+  const [inkPos, setInkPos] = useState({ x: 450, y: 95 });
+  const [inkRadius, setInkRadius] = useState(0);
+  const targetRef = useRef({ x: 450, y: 95, active: false });
 
-              </span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Mail className="w-4 h-4 text-konet-electric" />
-                <span className="text-white/80">info@konet.rw</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <MapPin className="w-4 h-4 text-konet-electric" />
-                <span className="text-white/80">KK 31 Ave, Kigali</span>
-              </div>
+  useEffect(() => {
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mqReduced.matches) return;
+
+    let raf = 0;
+    let curX = 450;
+    let curY = 95;
+    let curR = 0;
+
+    const tick = () => {
+      const targetR = targetRef.current.active ? 180 : 0;
+      curX += (targetRef.current.x - curX) * 0.09;
+      curY += (targetRef.current.y - curY) * 0.09;
+      curR += (targetR - curR) * 0.1;
+
+      setInkPos({ x: curX, y: curY });
+      setInkRadius(curR);
+
+      if (
+        targetRef.current.active ||
+        curR > 0.8 ||
+        Math.abs(targetRef.current.x - curX) > 0.5
+      ) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const el = wordmarkRef.current;
+    if (!el) return;
+
+    const onMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 1000;
+      const ny = ((e.clientY - rect.top) / rect.height) * 200;
+      targetRef.current = { x: nx, y: ny, active: true };
+      startLoop();
+    };
+
+    const onLeave = () => {
+      targetRef.current.active = false;
+      startLoop();
+    };
+
+    el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", onLeave);
+
+    return () => {
+      el.removeEventListener("mousemove", onMove);
+      el.removeEventListener("mouseleave", onLeave);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <footer className="bg-[#F4F3EF] text-[#282828]">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-16 pb-10 space-y-16">
+        {/* Quiet Single-Row Links & Contact */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 text-sm">
+          <div className="md:col-span-5 space-y-2">
+            <div className="font-display font-bold uppercase text-lg tracking-tight">
+              {KONET_META.name}
             </div>
+            <p className="text-[#72726F] max-w-xs">{KONET_META.address}</p>
+          </div>
+
+          <div className="md:col-span-3 space-y-2">
+            <a
+              href={`tel:${KONET_META.phone.replace(/\s+/g, "")}`}
+              className="block text-[#282828] hover:text-[#D12D00] transition-colors"
+            >
+              {KONET_META.phone}
+            </a>
+            <a
+              href={`mailto:${KONET_META.emailPrimary}`}
+              className="block text-[#72726F] hover:text-[#D12D00] transition-colors"
+            >
+              {KONET_META.emailPrimary}
+            </a>
+          </div>
+
+          <div className="md:col-span-4 flex flex-wrap md:justify-end items-start gap-6 font-mono-tech text-xs uppercase tracking-widest">
+            <Link to="/services" className="text-[#72726F] hover:text-[#282828] transition-colors">
+              Services
+            </Link>
+            <Link to="/about" className="text-[#72726F] hover:text-[#282828] transition-colors">
+              About
+            </Link>
+            <Link to="/contact" className="text-[#72726F] hover:text-[#282828] transition-colors">
+              Contact
+            </Link>
+            <a
+              href={KONET_META.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#72726F] hover:text-[#282828] transition-colors"
+            >
+              Instagram
+            </a>
           </div>
         </div>
-        
-        <div className="border-t border-white/20 mt-8 pt-8 text-center">
-          <p className="text-white/60">© 2025 KONET. All rights reserved. Turning Vision Into Reality.</p>
+
+        {/* Clean Interactive Outlined Wordmark */}
+        <div
+          ref={wordmarkRef}
+          className="border-y border-[#DCDAD3] py-8 md:py-12 select-none"
+        >
+          <svg
+            viewBox="0 0 1000 200"
+            className="w-full h-auto"
+            role="img"
+            aria-label="KONET wordmark"
+          >
+            <defs>
+              <filter id="footer-ink-blot" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.032"
+                  numOctaves="3"
+                  result="noise"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="noise"
+                  scale="22"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+
+              <mask id="konet-ink-mask">
+                <rect x="0" y="0" width="1000" height="200" fill="black" />
+                <g filter="url(#footer-ink-blot)">
+                  <circle
+                    cx={inkPos.x}
+                    cy={inkPos.y}
+                    r={inkRadius}
+                    fill="white"
+                  />
+                </g>
+              </mask>
+            </defs>
+
+            <text
+              x="500"
+              y="162"
+              textAnchor="middle"
+              fontFamily="Archivo, sans-serif"
+              fontWeight="800"
+              fontSize="168"
+              letterSpacing="18"
+              fill="none"
+              stroke="#282828"
+              strokeWidth="1.3"
+            >
+              KONET
+            </text>
+
+            <text
+              x="500"
+              y="162"
+              textAnchor="middle"
+              fontFamily="Archivo, sans-serif"
+              fontWeight="800"
+              fontSize="168"
+              letterSpacing="18"
+              fill="#282828"
+              mask="url(#konet-ink-mask)"
+            >
+              KONET
+            </text>
+          </svg>
+        </div>
+
+        {/* Simple Copyright */}
+        <div className="flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[10px] uppercase tracking-widest text-[#72726F]">
+          <span>© 2026 {KONET_META.name}</span>
+          <span>Kigali · Rwanda</span>
         </div>
       </div>
-    </footer>;
+    </footer>
+  );
 };
+
 export default Footer;

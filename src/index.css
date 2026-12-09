@@ -2,201 +2,208 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 215 25% 15%;
+    --paper: 45 20% 94%;          /* #F4F3EF */
+    --paper-pure: 0 0% 100%;      /* #FFFFFF */
+    --ink: 0 0% 16%;              /* #282828 */
+    --ink-muted: 60 2% 44%;       /* #72726F */
+    --rule: 45 10% 84%;           /* #DCDAD3 - soft hairline */
+    --vermilion: 13 100% 49%;     /* #FA3600 */
+    --vermilion-aa: 13 100% 41%;  /* #D12D00 */
 
+    --background: 45 20% 94%;
+    --foreground: 0 0% 16%;
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
-
+    --card-foreground: 0 0% 16%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
-
-    --primary: 219 84% 12%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 218 50% 96%;
-    --secondary-foreground: 219 84% 12%;
-
-    --muted: 218 50% 96%;
-    --muted-foreground: 215 16% 46%;
-
-    --accent: 46 95% 55%;
-    --accent-foreground: 219 84% 12%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 218 30% 92%;
-    --input: 218 30% 92%;
-    --ring: 219 84% 12%;
-
-    --radius: 0.75rem;
-
-    /* Custom KONET design tokens */
-    --konet-blue: 219 84% 12%;
-    --konet-electric: 46 95% 55%;
-    --konet-navy: 219 100% 8%;
-    --konet-light-blue: 218 50% 96%;
-    --konet-gray: 215 16% 46%;
-    
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--konet-navy)), hsl(var(--konet-blue)));
-    --gradient-accent: linear-gradient(135deg, hsl(var(--konet-electric)), hsl(46 85% 65%));
-    
-    /* Shadows */
-    --shadow-elegant: 0 20px 50px -15px hsl(var(--konet-blue) / 0.15);
-    --shadow-glow: 0 0 40px hsl(var(--konet-electric) / 0.4);
-    
-    /* Animations */
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    
-    /* Performance optimization */
-    --lazy-loading: lazy;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --popover-foreground: 0 0% 16%;
+    --primary: 0 0% 16%;
+    --primary-foreground: 45 20% 94%;
+    --secondary: 45 14% 90%;
+    --secondary-foreground: 0 0% 16%;
+    --muted: 45 14% 90%;
+    --muted-foreground: 60 2% 44%;
+    --accent: 13 100% 49%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 13 100% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 10% 84%;
+    --input: 45 10% 84%;
+    --ring: 13 100% 49%;
+    --radius: 0px;
   }
 
-  .dark {
-    --background: 219 100% 8%;
-    --foreground: 0 0% 95%;
-
-    --card: 219 84% 12%;
-    --card-foreground: 0 0% 95%;
-
-    --popover: 219 84% 12%;
-    --popover-foreground: 0 0% 95%;
-
-    --primary: 46 95% 55%;
-    --primary-foreground: 219 100% 8%;
-
-    --secondary: 219 50% 20%;
-    --secondary-foreground: 0 0% 95%;
-
-    --muted: 219 50% 20%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 46 95% 55%;
-    --accent-foreground: 219 100% 8%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 95%;
-
-    --border: 219 50% 20%;
-    --input: 219 50% 20%;
-    --ring: 46 95% 55%;
-    
-    /* Dark mode custom tokens */
-    --konet-blue: 219 84% 12%;
-    --konet-electric: 46 95% 55%;
-    --konet-navy: 219 100% 8%;
-    --konet-light-blue: 219 50% 20%;
-    --konet-gray: 215 20% 65%;
-    
-    --gradient-hero: linear-gradient(135deg, hsl(var(--konet-navy)), hsl(var(--konet-blue)));
-    --gradient-accent: linear-gradient(135deg, hsl(var(--konet-electric)), hsl(46 85% 65%));
-    
-    --shadow-elegant: 0 20px 50px -15px hsl(0 0% 0% / 0.8);
-    --shadow-glow: 0 0 40px hsl(var(--konet-electric) / 0.6);
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
+    border-radius: 0px;
+  }
+
+  html {
+    background-color: #F4F3EF;
+    color: #282828;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
   }
 
   body {
-    @apply bg-background text-foreground;
-    scroll-behavior: smooth;
+    background-color: #F4F3EF;
+    color: #282828;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-  
-  img {
-    content-visibility: auto;
-    loading: lazy;
+
+  ::selection {
+    background-color: #FA3600;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FA3600;
+    outline-offset: 2px;
   }
 }
 
-/* Scroll animations */
-@layer utilities {
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F3EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #B3B3AF;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #282828;
+}
+
+.font-display {
+  font-family: 'Archivo', 'Inter', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Elevation self-draw entrance */
+@keyframes blueprint-draw {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0.15;
   }
-  
-  .animate-slide-in-left {
-    animation: slideInLeft 0.6s ease-out forwards;
-  }
-  
-  .animate-slide-in-right {
-    animation: slideInRight 0.6s ease-out forwards;
-  }
-  
-  .animate-scale-in {
-    animation: scaleIn 0.5s ease-out forwards;
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 
-@keyframes fadeInUp {
-  from {
+.animate-blueprint-draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: blueprint-draw 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Continuous flowing MEP / egress route trace */
+@keyframes route-flow {
+  0% {
+    stroke-dashoffset: 40;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-route-flow {
+  animation: route-flow 1.6s linear infinite;
+}
+
+/* Active node subtle pulse */
+@keyframes node-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.08;
+  }
+}
+
+.animate-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Architectural page entrance */
+@keyframes sheet-open {
+  0% {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(6px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes slideInLeft {
-  from {
+.animate-sheet-open {
+  animation: sheet-open 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Panel & tab transition */
+@keyframes panel-enter {
+  0% {
     opacity: 0;
-    transform: translateX(-50px);
+    transform: translateY(8px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 
-@keyframes slideInRight {
-  from {
+.animate-panel-enter {
+  animation: panel-enter 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Masked word rise */
+@keyframes word-rise {
+  0% {
+    transform: translateY(112%);
     opacity: 0;
-    transform: translateX(50px);
   }
-  to {
+  100% {
+    transform: translateY(0%);
     opacity: 1;
-    transform: translateX(0);
   }
 }
 
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
+.animate-word-rise {
+  animation: word-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-open,
+  .animate-blueprint-draw,
+  .animate-route-flow,
+  .animate-node-pulse,
+  .animate-panel-enter,
+  .animate-word-rise {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

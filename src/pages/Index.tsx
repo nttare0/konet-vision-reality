@@ -1,29 +1,25 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
+import ManifestoSection from "@/components/ManifestoSection";
+import ServicesShowcase from "@/components/ServicesShowcase";
+import InteractiveFloorPlan from "@/components/InteractiveFloorPlan";
+import WorkflowSteps from "@/components/WorkflowSteps";
+import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#F4F3EF] animate-sheet-open">
       <Navigation />
-      <div className="animate-bounce-in">
+      <main>
         <Hero />
-      </div>
-      <div className="animate-fade-in" style={{ animationDelay: '300ms' }}>
-        <Services />
-      </div>
-      <div className="animate-fade-in" style={{ animationDelay: '600ms' }}>
-        <About />
-      </div>
-      <div className="animate-fade-in" style={{ animationDelay: '900ms' }}>
-        <Contact />
-      </div>
+        <ManifestoSection />
+        <ServicesShowcase />
+        <InteractiveFloorPlan />
+        <WorkflowSteps />
+        <CTASection />
+      </main>
       <Footer />
-      <ScrollToTop />
     </div>
   );
 };
